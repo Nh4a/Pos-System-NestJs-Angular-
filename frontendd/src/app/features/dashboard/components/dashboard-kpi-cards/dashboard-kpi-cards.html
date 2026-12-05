@@ -1,0 +1,75 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  
+  <!-- Card 1: TODAY'S GROSS REVENUE -->
+  <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">TODAY'S GROSS REVENUE</span>
+        <span class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <span class="material-symbols-outlined text-[13px]">arrow_upward</span> {{ revenueDelta }}
+        </span>
+      </div>
+      <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">{{ grossRevenue }}</h3>
+      <p class="text-xs text-slate-400 font-medium mt-1">{{ revenueSub }}</p>
+    </div>
+    <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+      <span class="material-symbols-outlined text-8xl">payments</span>
+    </div>
+  </div>
+
+  <!-- Card 2: COMPLETED ORDERS -->
+  <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">COMPLETED ORDERS</span>
+        <span class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100">
+          <span class="material-symbols-outlined text-[13px]">trending_up</span> {{ ordersDelta }}
+        </span>
+      </div>
+      <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">{{ completedOrders }} <span class="text-xl font-bold text-slate-500">orders</span></h3>
+      <p class="text-xs text-slate-400 font-medium mt-1">Avg ticket size: <strong class="text-slate-700 font-bold">{{ avgTicketSize }}</strong></p>
+    </div>
+    <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+      <span class="material-symbols-outlined text-8xl">receipt_long</span>
+    </div>
+  </div>
+
+  <!-- Card 3: AVG ORDER VALUE (AOV) -->
+  <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">AVG ORDER VALUE (AOV)</span>
+        <span class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <span class="material-symbols-outlined text-[13px]">arrow_upward</span> {{ aovDelta }}
+        </span>
+      </div>
+      <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">{{ avgOrderValue }}</h3>
+      <p class="text-xs text-slate-400 font-medium mt-1">Target benchmark: {{ aovBenchmark }}</p>
+    </div>
+    <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+      <span class="material-symbols-outlined text-8xl">shopping_bag</span>
+    </div>
+  </div>
+
+  <!-- Card 4: RESTOCK ATTENTION -->
+  <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400">RESTOCK ATTENTION</span>
+        <span class="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 border border-rose-200">
+          <span class="material-symbols-outlined text-[13px]">warning</span> Action Needed
+        </span>
+      </div>
+      <h3 class="text-3xl font-black text-rose-600 tracking-tight mt-2">{{ restockCount }} <span class="text-xl font-bold text-slate-900">items low</span></h3>
+      <p class="text-xs text-slate-400 font-medium mt-1">{{ restockSub }}</p>
+      <a routerLink="/products" class="text-xs font-bold text-[#00B074] hover:underline mt-2 inline-flex items-center gap-1">
+        <span>Restock Catalog</span>
+        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+      </a>
+    </div>
+    <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+      <span class="material-symbols-outlined text-8xl">inventory_2</span>
+    </div>
+  </div>
+
+</div>

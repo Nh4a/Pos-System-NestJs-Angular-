@@ -32,7 +32,7 @@ export class ProductService {
      * inject category service
      */
     private readonly categoryService: CategoryService,
-  ) {}
+  ) { }
 
   public async createOneProduct(
     createProductDto: CreateProductDto,
@@ -62,7 +62,7 @@ export class ProductService {
         imagePublicId: imageUploaded?.imagePublicId,
         category: _category,
       });
-      return await this.productRepo.save(newProduct);
+      return await this.productRepo.save({ ...newProduct, categoryName: _category?.categoryName });
     } catch (error) {
       console.log(error);
       throw new ConflictException('Create product faild');
@@ -186,7 +186,6 @@ export class ProductService {
       const category = await this.categoryService.getCategoryById(
         updateProductDto.categoryId,
       );
-      console.log(category);
       productToUpdate.category = category;
     }
 

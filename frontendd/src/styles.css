@@ -17,13 +17,16 @@
   width: 5px;
   height: 5px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
@@ -31,6 +34,7 @@
 .product-card {
   transition: all 0.2s ease-in-out;
 }
+
 .product-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
@@ -54,7 +58,8 @@ router-outlet {
 }
 
 app-pos,
-app-product-page {
+app-product-page,
+app-category-page {
   display: flex;
   flex-direction: column;
   flex: 1 1 0%;

@@ -1,0 +1,26 @@
+<div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+  
+  <div class="flex items-start sm:items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0">
+      <span class="material-symbols-outlined text-[22px]">warning</span>
+    </div>
+    
+    <div>
+      <h3 class="text-sm font-extrabold text-slate-900 leading-tight">{{ title }}</h3>
+      <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+        Chocolate Milkshake <span class="text-slate-400">(SKU: SP-10027)</span> — <strong class="text-rose-700 font-bold">3 left</strong> • 
+        Belgian Waffle Combo <span class="text-slate-400">(SKU: SP-10031)</span> — <strong class="text-rose-700 font-bold">4 left</strong> • 
+        Club Sandwich <span class="text-slate-400">(SKU: SP-10029)</span> — <strong class="text-rose-700 font-bold">0 out of stock (POS Hidden)</strong>
+      </p>
+    </div>
+  </div>
+
+  <a 
+    routerLink="/products"
+    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-bold transition shadow-sm active:scale-95 whitespace-nowrap self-start md:self-auto"
+  >
+    <span class="material-symbols-outlined text-[17px]">inventory</span>
+    <span>Quick Restock PO</span>
+  </a>
+
+</div>

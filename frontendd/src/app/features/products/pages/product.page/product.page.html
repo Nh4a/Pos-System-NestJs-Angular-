@@ -119,7 +119,7 @@
         <div class="flex items-start justify-between">
           <div>
             <p class="text-xs font-semibold text-slate-400">Categories</p>
-            <h3 class="text-2xl font-extrabold text-[#002B24] mt-1">3</h3>
+            <h3 class="text-2xl font-extrabold text-[#002B24] mt-1">{{totalCategory()}}</h3>
             <div class="flex items-center gap-1 mt-2 text-[11px] font-semibold text-slate-500 truncate">
               <span class="material-symbols-outlined text-sm">category</span>
               <span>Foods, Beverages, Others</span>
@@ -171,7 +171,7 @@
             [class.text-slate-600]="selectedCategory() !== 'foods'"
             class="px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer"
           >
-            Foods ({{ foodsCount() }})
+            Foods 
           </button>
           <button
             type="button"
@@ -182,7 +182,7 @@
             [class.text-slate-600]="selectedCategory() !== 'beverages'"
             class="px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer"
           >
-            Beverages ({{ beveragesCount() }})
+            Beverages 
           </button>
           <button
             type="button"
@@ -193,7 +193,7 @@
             [class.text-slate-600]="selectedCategory() !== 'others'"
             class="px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer"
           >
-            Others ({{ othersCount() }})
+            Others 
           </button>
         </div>
       </div>
@@ -329,14 +329,9 @@
                   <td class="py-3.5 px-4">
                     <span
                       class="px-2.5 py-1 rounded-md text-[11px] font-semibold"
-                      [class.bg-emerald-50]="getProductCategory(item) === 'Foods'"
-                      [class.text-emerald-800]="getProductCategory(item) === 'Foods'"
-                      [class.bg-blue-50]="getProductCategory(item) === 'Beverages'"
-                      [class.text-blue-800]="getProductCategory(item) === 'Beverages'"
-                      [class.bg-slate-100]="getProductCategory(item) === 'Others'"
-                      [class.text-slate-700]="getProductCategory(item) === 'Others'"
+                     
                     >
-                      {{ getProductCategory(item) }}
+                      {{item.categoryName ?? 'unknow'}}
                     </span>
                   </td>
 
@@ -458,7 +453,7 @@
 
             <!-- Title & Category -->
             <div>
-              <div class="text-[10px] uppercase font-bold text-slate-400">{{ getProductCategory(item) }}</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">ll</div>
               <h3 class="text-xs font-bold text-slate-800 truncate mt-0.5" [title]="item.productName">
                 {{ item.productName }}
               </h3>

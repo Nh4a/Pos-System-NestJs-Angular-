@@ -6,4 +6,5 @@ export interface Product {
   imagePublicId?: string;
   stockQty: number;
   description?: string;
+  categoryName?: string;
 }

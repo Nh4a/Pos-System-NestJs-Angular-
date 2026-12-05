@@ -6,6 +6,7 @@ export interface ProductForm {
   unitPrice: FormControl<number>;
   stockQty: FormControl<number>;
   description?: FormControl<string | null>;
+  categoryId?: FormControl<number | null>
 }
 
 export interface ProductFormValue {

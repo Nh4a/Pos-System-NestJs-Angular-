@@ -10,7 +10,7 @@ import { PosReceiptComponent } from './components/pos-receipt/pos-receipt.compon
 import { PosHeldOrdersComponent } from './components/pos-held-orders/pos-held-orders.component';
 import { PosHistoryComponent } from './components/pos-history/pos-history.component';
 import { ProductSortOption, ProductStockFilter } from './models/pos.model';
-import { CategoryService } from '../../category/service/category-service';
+import { CategoryService } from '../categories/services/category.service';
 
 @Component({
   selector: 'app-pos',
@@ -41,7 +41,6 @@ export class PosComponent implements OnInit, OnDestroy {
   private clockInterval: any;
 
   ngOnInit(): void {
-    this.categoryService.fetchCategory();
     this.updateClock();
     this.clockInterval = setInterval(() => this.updateClock(), 1000);
   }
@@ -68,7 +67,7 @@ export class PosComponent implements OnInit, OnDestroy {
     const target = event.target as HTMLInputElement;
     this.posService.searchQuery.set(target.value);
   }
-
+ 
   public clearSearch(): void {
     this.posService.searchQuery.set('');
   }

@@ -1,0 +1,84 @@
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full">
+  
+  <!-- Header & Legend -->
+  <div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Hourly Sales Velocity</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Distribution of hourly gross sales and customer order spikes (09:00 - 22:00)</p>
+      </div>
+      
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#00B074]"></span>
+        <span>Gross Sales ($)</span>
+      </div>
+    </div>
+
+    <!-- Rush Announcement Strip -->
+    <div class="bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 flex items-center gap-2 mb-6 flex-wrap">
+      <span class="material-symbols-outlined text-slate-500 text-[17px]">local_fire_department</span>
+      <span>Lunch Rush: 12:00 - 13:30 (Peak $680.00)</span>
+      <span class="text-slate-300">•</span>
+      <span>Dinner Rush: 18:00 - 20:30 (Peak $820.00)</span>
+    </div>
+
+    <!-- Chart Area with Y-Axis scale lines & bars -->
+    <div class="relative h-64 w-full flex items-end pt-4 pb-2 border-b border-slate-200">
+      
+      <!-- Y-Axis Scale Guides -->
+      <div class="absolute inset-x-0 inset-y-0 flex flex-col justify-between pointer-events-none text-[10px] font-bold text-slate-300">
+        <div class="border-b border-dashed border-slate-200 flex justify-between pb-0.5"><span>$800</span></div>
+        <div class="border-b border-dashed border-slate-200 flex justify-between pb-0.5"><span>$600</span></div>
+        <div class="border-b border-dashed border-slate-200 flex justify-between pb-0.5"><span>$400</span></div>
+        <div class="border-b border-dashed border-slate-200 flex justify-between pb-0.5"><span>$200</span></div>
+      </div>
+
+      <!-- Dynamic Bars Container -->
+      <div class="relative z-10 w-full h-full flex items-end justify-between gap-2 sm:gap-3 pl-8">
+        @for (item of hourlyBars; track item.hour; let idx = $index) {
+          <div 
+            class="flex-1 flex flex-col items-center h-full justify-end group relative cursor-pointer"
+            (mouseenter)="onHover(idx)"
+          >
+            
+            <!-- Tooltip -->
+            @if (hoveredIndex === idx) {
+              <div class="absolute -top-10 bg-slate-900 text-white text-[11px] font-bold py-1 px-2.5 rounded-md shadow-xl pointer-events-none whitespace-nowrap z-30 animate-in fade-in duration-100 flex items-center gap-1">
+                <span>${{ item.sales }}.00</span>
+                <span class="text-slate-400">•</span>
+                <span>{{ item.orders }} ord</span>
+              </div>
+            }
+
+            <!-- The Bar -->
+            <div 
+              class="w-full rounded-t-md transition-all duration-200"
+              [style.height.%]="item.heightPct"
+              [ngClass]="{
+                'bg-[#002B24] shadow-md shadow-emerald-950/20': idx === 9,
+                'bg-[#00B074]': idx === 3 || idx === 10,
+                'bg-emerald-500/80 hover:bg-[#00B074]': idx !== 9 && idx !== 3 && idx !== 10
+              }"
+            ></div>
+
+            <!-- X-Axis Label -->
+            <span class="text-[10px] font-semibold text-slate-400 mt-2 whitespace-nowrap"
+              [class.text-slate-900]="hoveredIndex === idx"
+              [class.font-bold]="hoveredIndex === idx"
+            >
+              {{ item.hour }}
+            </span>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Chart Footer -->
+  <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 gap-1">
+    <span>Store Operating Hours: 08:30 – 22:30</span>
+    <span class="font-bold text-slate-700">Busiest Hour: 18:00 – 19:00 (41 orders completed)</span>
+  </div>
+
+</div>

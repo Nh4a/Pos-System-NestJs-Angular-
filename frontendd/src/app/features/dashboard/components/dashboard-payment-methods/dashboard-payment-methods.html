@@ -1,0 +1,101 @@
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full">
+  
+  <div>
+    <!-- Title & Settings Filter Icon -->
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Payment Methods</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Register drawer reconciliation breakdown</p>
+      </div>
+      <button type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition cursor-pointer" title="Filter Payment Channels">
+        <span class="material-symbols-outlined text-[20px]">tune</span>
+      </button>
+    </div>
+
+    <!-- Circular Donut Chart with Centered Total -->
+    <div class="flex items-center justify-center my-4">
+      
+      <div class="relative w-44 h-44 flex items-center justify-center">
+        
+        <!-- SVG Donut Chart -->
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+          <!-- Background ring -->
+          <circle cx="50" cy="50" r="38" stroke="#f1f5f9" stroke-width="13" fill="none" />
+          
+          <!-- Cash Segment (45%) -> stroke-dasharray="107 132" -->
+          <circle cx="50" cy="50" r="38" stroke="#00B074" stroke-width="13" fill="none"
+            stroke-dasharray="107 132" stroke-dashoffset="0" stroke-linecap="round" />
+          
+          <!-- ABA Mobile Pay (35%) -> stroke-dasharray="83 156" -->
+          <circle cx="50" cy="50" r="38" stroke="#06B6D4" stroke-width="13" fill="none"
+            stroke-dasharray="83 156" stroke-dashoffset="-107" stroke-linecap="round" />
+          
+          <!-- KHQR / Bakong (20%) -> stroke-dasharray="48 191" -->
+          <circle cx="50" cy="50" r="38" stroke="#F43F5E" stroke-width="13" fill="none"
+            stroke-dasharray="48 191" stroke-dashoffset="-190" stroke-linecap="round" />
+        </svg>
+
+        <!-- Donut Center Label -->
+        <div class="absolute flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">TOTAL</span>
+          <span class="text-lg font-black text-slate-900 leading-tight">{{ totalAmount }}</span>
+          <span class="text-[10px] font-semibold text-slate-400">{{ totalTxns }} txns</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Breakdown Items -->
+    <div class="space-y-3 mt-4">
+      
+      <!-- Cash -->
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#00B074]"></span>
+          <span class="font-bold text-slate-800">Cash</span>
+          <span class="text-slate-400 text-[11px]">(68 orders)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-slate-900">$1,567.12</span>
+          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">45.0%</span>
+        </div>
+      </div>
+
+      <!-- ABA Mobile Pay -->
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span>
+          <span class="font-bold text-slate-800">ABA Mobile Pay</span>
+          <span class="text-slate-400 text-[11px]">(52 orders)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-slate-900">$1,218.88</span>
+          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-cyan-50 text-cyan-700 border border-cyan-200">35.0%</span>
+        </div>
+      </div>
+
+      <!-- KHQR / Bakong -->
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#F43F5E]"></span>
+          <span class="font-bold text-slate-800">KHQR / Bakong</span>
+          <span class="text-slate-400 text-[11px]">(28 orders)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-slate-900">$696.50</span>
+          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-rose-50 text-rose-700 border border-rose-200">20.0%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Drawer Balance Status Pill -->
+  <div class="mt-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between shadow-2xs">
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
+      <span>Cash Drawer Balanced</span>
+    </div>
+    <span class="text-emerald-800 font-extrabold">{{ drawerFloat }}</span>
+  </div>
+
+</div>

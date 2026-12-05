@@ -6,7 +6,7 @@
   [class.border-[#00B074]]="quantityInCart() > 0"
   [class.ring-2]="quantityInCart() > 0"
   [class.ring-emerald-100]="quantityInCart() > 0"
-  class="product-card bg-white rounded-2xl border border-slate-200/80 p-3.5 relative flex flex-col justify-between h-[210px] shadow-xs select-none transition group hover:border-[#00B074]"
+  class="product-card bg-white rounded-md border border-slate-200/80 p-3.5 relative flex flex-col justify-between h-[210px] shadow-xs select-none transition group hover:border-[#00B074]"
 >
   <!-- Top Right Floating Badges -->
   @if (quantityInCart() > 0) {
@@ -31,7 +31,7 @@
   }
 
   <!-- Image Container -->
-  <div class="h-28 w-full rounded-xl overflow-hidden mb-2 bg-slate-50 flex items-center justify-center relative">
+  <div class="h-28 w-full rounded-sm overflow-hidden mb-2 bg-slate-50 flex items-center justify-center relative">
     <img
       [src]="product().imageUrl || fallbackImage"
       (error)="onImageError($event)"

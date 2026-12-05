@@ -45,6 +45,9 @@ export class ProductService {
   }
 
   public onSubmit(event: ProductFormValue) {
+
+    // return alert(JSON.stringify(event))
+
     this.isSubmitting.update((val) => true);
     const frmData = new FormData();
 
@@ -58,6 +61,8 @@ export class ProductService {
     if (!event.id) {
       this.httpClient.post<Product>(this.API_URL, frmData).subscribe({
         next: (data) => {
+          console.log(data)
+
           this.products.set([data, ...this.products()]);
           this.onResetForm();
         },

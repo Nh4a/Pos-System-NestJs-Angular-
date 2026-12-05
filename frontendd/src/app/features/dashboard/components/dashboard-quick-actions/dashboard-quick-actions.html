@@ -1,0 +1,51 @@
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+  
+  <!-- Card 1: Terminal Register -->
+  <a routerLink="/pos" class="bg-white hover:bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 transition group shadow-2xs">
+    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-[#00B074] flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+      <span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+    </div>
+    <div>
+      <h4 class="text-xs font-extrabold text-slate-900">Terminal Register</h4>
+      <p class="text-[11px] text-slate-400 mt-0.5">Press [F1] to Switch</p>
+    </div>
+  </a>
+
+  <!-- Card 2: Product Inventory -->
+  <a routerLink="/products" class="bg-white hover:bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 transition group shadow-2xs">
+    <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+      <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+    </div>
+    <div>
+      <h4 class="text-xs font-extrabold text-slate-900">Product Inventory</h4>
+      <p class="text-[11px] text-slate-400 mt-0.5">187 Total Items</p>
+    </div>
+  </a>
+
+  <!-- Card 3: Category Management -->
+  <a routerLink="/categories" class="bg-white hover:bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 transition group shadow-2xs">
+    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+      <span class="material-symbols-outlined text-[22px]">category</span>
+    </div>
+    <div>
+      <h4 class="text-xs font-extrabold text-slate-900">Category Management</h4>
+      <p class="text-[11px] text-slate-400 mt-0.5">12 Menu Divisions</p>
+    </div>
+  </a>
+
+  <!-- Card 4: Export Shift CSV -->
+  <button 
+    type="button" 
+    (click)="onExportCsv()" 
+    class="bg-white hover:bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 transition group shadow-2xs text-left cursor-pointer"
+  >
+    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+      <span class="material-symbols-outlined text-[22px]">download</span>
+    </div>
+    <div>
+      <h4 class="text-xs font-extrabold text-slate-900">Export Shift CSV</h4>
+      <p class="text-[11px] text-slate-400 mt-0.5">Download Reconciliation</p>
+    </div>
+  </button>
+
+</div>

@@ -1,0 +1,154 @@
+<!-- MODAL DIALOG CONTAINER -->
+<div class="w-full max-w-lg bg-white rounded-md shadow-2xl z-50 flex flex-col max-h-[90vh] overflow-hidden transform transition-all border border-slate-200/60">
+  <!-- Modal Header -->
+  <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-slate-100 flex-shrink-0">
+    <div class="flex items-center space-x-3.5">
+      <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">category</span>
+      </div>
+      <div>
+        <h2 class="text-xl font-medium   text-slate-900 tracking-tight">
+          {{ category ? 'Edit Category' : 'Create New Category' }}
+        </h2>
+      </div>
+    </div>
+    <button
+      (click)="close()"
+      aria-label="Close dialog"
+      type="button"
+      class="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+
+  <!-- Scrollable Form Body -->
+  <form
+    [formGroup]="categoryForm"
+    (ngSubmit)="submitForm()"
+    id="categoryForm"
+    class="flex-1 overflow-y-auto px-6 py-5 space-y-5"
+  >
+    <div class="space-y-1.5">
+      <label class="block text-xs font-medium text-slate-600" for="categoryName">
+        Category Name <span class="text-rose-500">*</span>
+      </label>
+      <input
+        id="categoryName"
+        formControlName="categoryName"
+        type="text"
+        class="w-full bg-slate-50 text-xs font-semibold text-slate-800 rounded px-4 py-3 outline-none focus:bg-white focus:ring-2 focus:ring-[#00B074] shadow-inner transition-all border border-slate-200/80"
+        placeholder="e.g. Pastries &amp; Bakery"
+        required
+      />
+      @if (categoryForm.controls.categoryName.touched && categoryForm.controls.categoryName.invalid) {
+        <p class="text-[11px] text-rose-500 font-medium flex items-center gap-1 mt-1">
+          <span class="material-symbols-outlined text-xs">error</span>
+          Category name is required.
+        </p>
+      }
+    </div>
+
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between">
+        <label class="block text-xs font-medium text-slate-600" for="categoryDescription">
+          Description
+        </label>
+      </div>
+      <textarea
+        id="categoryDescription"
+        formControlName="description"
+        rows="3"
+        class="w-full bg-slate-50 text-xs font-medium text-slate-800 rounded px-4 py-3 outline-none focus:bg-white focus:ring-2 focus:ring-[#00B074] shadow-inner transition-all resize-none border border-slate-200/80"
+        placeholder="Provide a brief description or notes for this category..."
+      ></textarea>
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <label class="block text-xs font-medium text-slate-600">Category Image</label>
+        <span class="text-[11px] font-medium text-slate-400">1:1 Aspect Ratio recommended</span>
+      </div>
+
+      <div
+        (click)="fileInput.click()"
+        class="border-2 border-dashed border-slate-200 hover:border-[#00B074] rounded-md p-4 bg-slate-50/60 transition-colors flex items-center gap-4 cursor-pointer group"
+      >
+        <div class="relative w-20 h-20 rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-slate-100 flex items-center justify-center border border-slate-200/60">
+          <img
+            [src]="imagePreview || 'https://lh3.googleusercontent.com/aida-public/AB6AXuBs1EMu5V0ibpzd6W235LmyWxnPKi3RMcKyaN4AKYht7Zn0aL-qajK-A9x0wfZ9J8dyv6bFI8VSmD_xoTKny6tDSijCkvgyMRm08L4b6XN1w-tCM_HmNiujdEo8hwe7y8udyxW7Ro6CP3a43Ds9kK1yiE5Aougn1mVJpjyggbyg7bRTb6hz2mZmtmhV-wPL_-_VOeN6dmjzZk82BJaVCkukN-sreHuFUacNqLHqrC4'"
+            alt="Category Thumbnail Preview"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined text-white text-[20px]">edit</span>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div class="flex items-center space-x-2">
+            <button
+              type="button"
+              (click)="$event.stopPropagation(); fileInput.click()"
+              class="bg-white hover:bg-slate-100 text-slate-800 px-3 py-1.5 rounded-lg shadow-sm text-xs font-bold flex items-center space-x-1.5 border border-slate-200 transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[16px] text-slate-500">cloud_upload</span>
+              <span>{{ imagePreview ? 'Replace Image' : 'Upload Image' }}</span>
+            </button>
+
+            @if (imagePreview) {
+              <button
+                type="button"
+                (click)="$event.stopPropagation(); removeImage()"
+                class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                title="Remove Image"
+              >
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            }
+          </div>
+
+          <p class="text-xs text-slate-400">PNG, JPG, or WEBP up to 5MB.</p>
+
+          <p class="text-[11px] font-semibold text-emerald-600 flex items-center space-x-1">
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+            <span>Image ready for POS tab preview</span>
+          </p>
+        </div>
+
+        <input
+          #fileInput
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          (change)="onFileSelected($event)"
+          class="hidden"
+        />
+      </div>
+    </div>
+  </form>
+
+  <!-- Modal Footer -->
+  <div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-end space-x-3 flex-shrink-0">
+    <button
+      (click)="close()"
+      class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 transition-colors shadow-sm border border-slate-200 cursor-pointer"
+      type="button"
+    >
+      Cancel
+    </button>
+    <button
+      [disabled]="categoryForm.invalid || isSubmitting"
+      class="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#00B074] hover:bg-[#009e67] shadow-md shadow-emerald-900/40 flex items-center space-x-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      form="categoryForm"
+      type="submit"
+    >
+      @if (isSubmitting) {
+        <span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+        <span>Saving...</span>
+      } @else {
+        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+        <span>{{ category ? 'Save Changes' : 'Create Category' }}</span>
+      }
+    </button>
+  </div>
+</div>

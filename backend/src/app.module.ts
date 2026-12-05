@@ -10,6 +10,7 @@ import { UsersModule } from './users/users.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { OrdersItemModule } from './orders-item/orders-item.module.js';
 import { ImageUploadsModule } from './image-uploads/image-uploads.module.js';
+import { DashboardModule } from './dashboard/dashboard.module.js';
 import databaseConfig from './config/database.config.js';
 import cloudinaryConfig from './config/cloudinary.config.js';
 
@@ -46,6 +47,7 @@ import cloudinaryConfig from './config/cloudinary.config.js';
     OrdersModule,
     OrdersItemModule,
     ImageUploadsModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

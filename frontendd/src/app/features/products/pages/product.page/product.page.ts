@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { ProductForm } from '../../components/product-form/product-form';
 import { Loading } from '../../components/loading/loading';
 import { Product } from '../../../../models/product/product';
 import { ProductFormValue } from '../../../../models/product/create-product-form';
+import { CategoryService } from '../../../categories/services/category.service';
 
 @Component({
   selector: 'app-product-page',
@@ -25,27 +26,31 @@ export class ProductPage implements OnInit {
   public stockFilter = signal<string>('all');
   public sortBy = signal<string>('name');
   public viewMode = signal<'table' | 'cards'>('table');
+  public categoryService = inject(CategoryService)
 
   // Form Dialog Modal
   public isFormModalOpen = signal<boolean>(false);
 
-  constructor(public productService: ProductService) {}
+  constructor(public productService: ProductService) { }
 
   ngOnInit() {
     this.productService.fetchProducts();
+    if (!this.categoryService.categories()) {
+      this.categoryService.fetchCategories()
+    }
   }
 
   // Category classifier
-  public getProductCategory(product: Product): 'Foods' | 'Beverages' | 'Others' {
-    const text = `${product.productName} ${product.description || ''}`.toLowerCase();
-    if (/drink|beverage|coffee|tea|shake|milkshake|juice|water|coke|soda|smoothie|beer|wine|latte|espresso/.test(text)) {
-      return 'Beverages';
-    }
-    if (/burger|cheeseburger|salad|fries|food|meal|pizza|sandwich|pasta|chicken|beef|steak|soup|noodle|cake|dessert|bread|combo|snack|taco/.test(text)) {
-      return 'Foods';
-    }
-    return 'Others';
-  }
+  // public getProductCategory(product: Product): 'Foods' | 'Beverages' | 'Others' {
+  //   const text = `${product.productName} ${product.description || ''}`.toLowerCase();
+  //   if (/drink|beverage|coffee|tea|shake|milkshake|juice|water|coke|soda|smoothie|beer|wine|latte|espresso/.test(text)) {
+  //     return 'Beverages';
+  //   }
+  //   if (/burger|cheeseburger|salad|fries|food|meal|pizza|sandwich|pasta|chicken|beef|steak|soup|noodle|cake|dessert|bread|combo|snack|taco/.test(text)) {
+  //     return 'Foods';
+  //   }
+  //   return 'Others';
+  // }
 
   // Quick Stats KPI
   public totalProductsCount = computed(() => this.productService.products().length);
@@ -55,15 +60,21 @@ export class ProductPage implements OnInit {
   public outOfStockCount = computed(
     () => this.productService.products().filter((p) => p.stockQty === 0).length
   );
-  public foodsCount = computed(
-    () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Foods').length
-  );
-  public beveragesCount = computed(
-    () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Beverages').length
-  );
-  public othersCount = computed(
-    () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Others').length
-  );
+  // public foodsCount = computed(
+  //   () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Foods').length
+  // );
+  // public beveragesCount = computed(
+  //   () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Beverages').length
+  // );
+  // public othersCount = computed(
+  //   () => this.productService.products().filter((p) => this.getProductCategory(p) === 'Others').length
+  // );
+  public totalCategory = computed(() => {
+    const total = new Set(
+      [...this.productService.getAllProducts()]
+        .map((item: Product) => item.categoryName))
+    return [...total].length
+  })
 
   // Filtered and Sorted Catalog
   public filteredProducts = computed(() => {
@@ -73,7 +84,7 @@ export class ProductPage implements OnInit {
 
     // 1. Category Filter
     if (cat !== 'all') {
-      prods = prods.filter((p) => this.getProductCategory(p).toLowerCase() === cat);
+      prods = prods.filter((p) => p.categoryName === cat);
     }
 
     // 2. Search Text

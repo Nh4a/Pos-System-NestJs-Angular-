@@ -96,17 +96,6 @@ export class PosService {
     return Math.max(0, Math.round(totalCalc * 100) / 100);
   });
 
-  // Category classification helper
-  public getProductCategory(product: Product): 'Foods' | 'Beverages' | 'Others' {
-    const text = `${product.productName} ${product.description || ''}`.toLowerCase();
-    if (/drink|beverage|coffee|tea|shake|milkshake|juice|water|coke|soda|smoothie|beer|wine|latte|espresso/.test(text)) {
-      return 'Beverages';
-    }
-    if (/burger|cheeseburger|salad|fries|food|meal|pizza|sandwich|pasta|chicken|beef|steak|soup|noodle|cake|dessert|bread|combo|snack|taco/.test(text)) {
-      return 'Foods';
-    }
-    return 'Others';
-  }
 
   // Filtered and sorted product catalog
   public filteredProducts = computed(() => {
@@ -116,7 +105,9 @@ export class PosService {
 
     // 1. Category filter
     if (category !== 'all') {
-      prods = prods.filter((p) => this.getProductCategory(p).toLowerCase() === category);
+      prods = prods.filter((p) =>
+        p.categoryName?.toLocaleLowerCase() === category
+      );
     }
 
     // 2. Text filter
@@ -406,8 +397,8 @@ export class PosService {
 
   public reprintReceipt(order: POSOrder): void {
     this.activeReceipt.set(order);
-    if(this.isHistoryModalOpen()){
-      this.isHistoryModalOpen.update(val=>val = false);
+    if (this.isHistoryModalOpen()) {
+      this.isHistoryModalOpen.update(val => val = false);
     }
     this.isReceiptModalOpen.set(true);
   }

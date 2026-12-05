@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SupaPOS - Category Management</title>
+<!-- Google Fonts: Plus Jakarta Sans & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#002B24',
+              sidebar: '#00332B',
+              primary: '#00B074',
+              primaryHover: '#009763',
+              lightMint: '#E7F7F0',
+              accentLight: '#F3FAF7',
+              grayBg: '#F8FAFC',
+              cardBorder: '#F1F5F9'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+</script>
+<!-- BEGIN: Styles -->
+<style data-purpose="custom-scrollbars">
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+</style>
+<!-- END: Styles -->
+<meta content="web_dashboard" name="shell-type">
+</head>
+<body class="bg-[#F4F7F6] text-slate-800 font-sans antialiased h-screen flex flex-col overflow-hidden select-none">
+<!-- BEGIN: TopBar -->
+<header class="bg-[#002B24] text-white h-16 flex items-center justify-between px-6 z-20 flex-shrink-0 border-b border-[#003d33]" data-purpose="top-navigation-bar">
+<!-- Left: Hamburger & Welcome -->
+<div class="flex items-center space-x-6">
+<button aria-label="Toggle navigation" class="text-white/80 hover:text-white p-1 focus:outline-none">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="text-base font-medium text-white tracking-wide">
+      Welcome back!
+    </div>
+</div>
+<!-- Center: Live Date & Time Capsule -->
+<div class="hidden md:flex items-center bg-[#01382E] px-4 py-1.5 rounded-full border border-[#024a3e] text-xs font-medium tracking-wide text-white/90">
+<span>Wednesday, July 2, 2025</span>
+<span class="mx-2 text-white/40">•</span>
+<span class="font-semibold text-emerald-400">15:55:16</span>
+</div>
+<!-- Right: Notifications & User Profile -->
+<div class="flex items-center space-x-5">
+<!-- Notification Icon with Badge -->
+<div class="relative cursor-pointer hover:opacity-90">
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-[#002B24]"></span>
+</div>
+<!-- User Profile Widget -->
+<div class="flex items-center space-x-3 pl-3 border-l border-[#004237] cursor-pointer">
+<div class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-amber-900 border-2 border-amber-300">
+<span class="text-sm">JD</span>
+</div>
+<div class="text-left hidden sm:block">
+<div class="text-xs font-bold leading-tight text-white">James Davidson</div>
+<div class="text-[11px] text-white/60 leading-tight">Store Manager</div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: MainLayoutWrapper -->
+<div class="flex-1 flex overflow-hidden">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 bg-[#002B24] flex flex-col justify-between p-4 flex-shrink-0 border-r border-[#003d33]" data-purpose="left-navigation-sidebar">
+<!-- Top Section: Logo & Nav items -->
+<div class="space-y-6">
+<!-- Logo -->
+<div class="flex items-center space-x-3 px-3 pt-1">
+<div class="w-8 h-8 rounded-lg bg-[#00B074] flex items-center justify-center shadow-lg shadow-emerald-950/40">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-white">Supa<span class="text-[#00B074]">POS</span></span>
+</div>
+<!-- Navigation Menu -->
+<nav class="space-y-1.5" data-purpose="sidebar-menu">
+<!-- Dashboard -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium" href="#">
+<svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Dashboard</span>
+</a>
+<!-- Sales -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Sales</span>
+</a>
+<!-- Products (Active) -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-2xl bg-[#00B074] text-white shadow-md shadow-emerald-900/40 text-sm font-semibold transition-all" href="#">
+<svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Products</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium" href="#">
+<svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Customers</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium" href="#">
+<svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Reports</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium" href="#">
+<svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Support Help Card at Bottom -->
+<div class="bg-[#00382E] p-4 rounded-2xl border border-[#004b3e] text-center" data-purpose="support-card">
+<h4 class="text-sm font-bold text-white mb-1">Need help?</h4>
+<p class="text-xs text-white/60 mb-3.5 leading-relaxed">Contact our support team for assistance</p>
+<button class="w-full bg-[#00B074] hover:bg-[#009e67] text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition duration-150 shadow-sm">
+        Contact Support
+      </button>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainCatalogArea -->
+<main class="flex-1 flex flex-col overflow-y-auto px-8 py-6" data-purpose="product-catalog-section">
+<div class="flex flex-col w-full space-y-6">
+<!-- 1. Top Action & Overview Area -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-lg">Products</span>
+<span class="text-xs text-slate-400 font-semibold">• Categories</span>
+</div>
+<h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Category Inventory &amp; Management</h1>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Manage category hierarchy, image assets, timestamps, and linked products</p>
+</div>
+<!-- Right Header Actions -->
+<div class="flex items-center gap-2.5 self-start xl:self-auto flex-wrap">
+<button class="flex items-center gap-2 px-3.5 py-2 bg-white text-slate-700 font-semibold text-xs shadow-sm hover:bg-slate-50 transition active:scale-95 border border-slate-100 rounded"><span class="material-symbols-outlined text-base text-slate-500">checklist</span><span>Bulk Actions</span></button>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-2 px-3.5 py-2 bg-white text-slate-700 font-semibold text-xs shadow-sm hover:bg-slate-50 transition active:scale-95 border border-slate-100 rounded" id="importExportBtn"><span class="material-symbols-outlined text-base text-slate-500">swap_vert</span><span>Import / Export</span><span class="material-symbols-outlined text-sm text-slate-400">expand_more</span></button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-[#00B074] hover:bg-[#009763] text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition active:scale-95 rounded" id="addCategoryBtn"><span class="material-symbols-outlined text-base">add</span><span>+ Add New Category</span></button>
+</div>
+</div>
+<!-- 2. KPI Quick Stats Mosaic (4-up) -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><!-- Total Categories -->
+<div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-400">Total Categories</p>
+<h3 class="text-2xl font-extrabold text-slate-900 mt-1">12</h3>
+<div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-emerald-600">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+2 added this month</span>
+</div>
+</div>
+<div class="w-10 h-10 bg-emerald-50 text-[#00B074] flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-xl">category</span>
+</div>
+</div>
+<div class="absolute -bottom-3 -right-3 w-16 h-16 bg-emerald-500/5 pointer-events-none rounded-full"></div>
+</div>
+<!-- Linked Products -->
+<div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-400">Linked Products</p>
+<h3 class="text-2xl font-extrabold text-slate-900 mt-1">187</h3>
+<div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-slate-500">
+<span class="material-symbols-outlined text-sm">link</span>
+<span>Across 12 categories</span>
+</div>
+</div>
+<div class="w-10 h-10 bg-slate-100 text-slate-700 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+</div>
+</div>
+<div class="absolute -bottom-3 -right-3 w-16 h-16 bg-slate-900/5 pointer-events-none rounded-full"></div>
+</div>
+<!-- Cloud Images -->
+<div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-400">Cloud Images</p>
+<h3 class="text-2xl font-extrabold text-slate-900 mt-1">10 <span class="text-xs font-semibold text-slate-400">assets</span></h3>
+<div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-emerald-600">
+<span class="material-symbols-outlined text-sm">cloud_done</span>
+<span>Synced via CDN</span>
+</div>
+</div>
+<div class="w-10 h-10 bg-blue-50 text-blue-600 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-xl">cloud_sync</span>
+</div>
+</div>
+<div class="absolute -bottom-3 -right-3 w-16 h-16 bg-blue-500/5 pointer-events-none rounded-full"></div>
+</div>
+<!-- Archived / Removed -->
+<div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-400">Archived / Removed</p>
+<h3 class="text-2xl font-extrabold text-rose-500 mt-1">2 <span class="text-xs font-semibold text-slate-400">categories</span></h3>
+<div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-rose-500">
+<span class="material-symbols-outlined text-sm">archive</span>
+<span>Soft-deleted</span>
+</div>
+</div>
+<div class="w-10 h-10 bg-rose-50 text-rose-500 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-xl">auto_delete</span>
+</div>
+</div>
+<div class="absolute -bottom-3 -right-3 w-16 h-16 bg-rose-500/5 pointer-events-none rounded-full"></div>
+</div></div>
+<!-- 3. Search, Filter Chips & View Mode Switch -->
+<div class="bg-white p-4 shadow-sm border border-slate-100/60 flex flex-col gap-4 rounded">
+<!-- Top Row: Search & Status Filter Chips -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-50 border-0 text-slate-800 text-xs pl-10 pr-4 py-2.5 font-medium placeholder-slate-400 focus:ring-2 focus:ring-[#00B074] focus:bg-white transition rounded" id="categorySearch" placeholder="Search by category name, ID, or image..." type="text">
+</div>
+<!-- Category Status Filter Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs" id="statusFilters">
+<button class="filter-pill px-3.5 py-1.5 bg-[#002B24] text-white font-semibold transition shadow-sm rounded" data-filter="all">All Categories (12)</button>
+<button class="filter-pill px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition rounded" data-filter="active">Active (10)</button>
+<button class="filter-pill px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition rounded" data-filter="archived">Archived / Removed (2)</button>
+</div>
+</div>
+<!-- Bottom Row: Filter Dropdowns & View Mode Switch -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs">
+<div class="flex items-center gap-2.5 flex-wrap">
+<!-- Sort Filter -->
+<div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 font-medium text-slate-600 rounded">
+<span class="text-slate-400 text-[11px]">Sort By:</span>
+<select class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-800 focus:ring-0 cursor-pointer">
+<option>Updated At (Newest)</option>
+<option>Created At (Newest)</option>
+<option>Category Name (A-Z)</option>
+<option>Most Products</option>
+<option>Least Products</option>
+</select>
+</div>
+<!-- Status Filter Dropdown -->
+<div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 font-medium text-slate-600 rounded">
+<span class="text-slate-400 text-[11px]">Status:</span>
+<select class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-800 focus:ring-0 cursor-pointer">
+<option>All Records</option>
+<option>Active Only</option>
+<option>Removed / Soft-Deleted</option>
+</select>
+</div>
+<button class="flex items-center gap-1 text-slate-400 hover:text-slate-700 px-2 py-1 text-xs transition">
+<span class="material-symbols-outlined text-sm">filter_alt_off</span>
+<span>Reset Filters</span>
+</button>
+</div>
+<!-- View switch & Quick stats -->
+<div class="flex items-center gap-3">
+<span class="text-slate-400 text-[11px] font-medium hidden md:inline">Showing 6 of 12 categories</span>
+<div class="flex items-center bg-slate-100 p-0.5 rounded" id="viewToggle">
+<button class="view-btn px-2.5 py-1.5 bg-white text-[#002B24] rounded shadow-sm font-bold flex items-center gap-1" data-view="table" title="Table View">
+<span class="material-symbols-outlined text-sm">table_rows</span>
+<span class="text-[11px]">Table</span>
+</button>
+<button class="view-btn px-2.5 py-1.5 text-slate-500 hover:text-slate-900 rounded font-medium flex items-center gap-1" data-view="grid" title="Cards View">
+<span class="material-symbols-outlined text-sm">grid_view</span>
+<span class="text-[11px]">Cards</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Category Data Table Container (Matching Screen 16) -->
+<div class="bg-white shadow-sm border border-slate-100/60 overflow-hidden flex flex-col rounded" id="tableView">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/80 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+<th class="py-3 px-4 w-10 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</th>
+<th class="py-3 px-4 w-28">ID</th>
+<th class="py-3 px-4">Category</th>
+<th class="py-3 px-4">Linked Products</th>
+<th class="py-3 px-4">Created At</th>
+<th class="py-3 px-4">Updated At</th>
+<th class="py-3 px-4 text-center">Status / Removed At</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-xs font-medium text-slate-700" id="categoryTableBody"><!-- Row 1: Foods -->
+<tr class="category-row hover:bg-slate-50/70 transition group" data-name="foods" data-status="active">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
+                  #CAT-001
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 object-cover shadow-xs flex-shrink-0 rounded" data-alt="Close up gourmet classic cheeseburger with sesame bun melted cheddar fresh lettuce and grilled beef patty" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASEC6nQUcVLzfFhLrfqvx5Ppi0y5R1dTYc4lFCMgeF7tj0R-HvSVVIzjRhyWLnaz5pi27h0tG-Ir1uGg0g7mT4f5kPoTYPnMQmOxHNacYTN3hszUV2eYkYz6yRjZHMQORr_wH5XBOAA3hHp7SXYAI10orUccYwJZhc_jiNdFZx2H-XyazSPnaikIA3PHqKWuq7mayRNCz2y-aOh-ICSw99fZh4fP4zvqIw2CDFILo">
+<div class="min-w-0">
+<div class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Foods</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_foods_01a</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<a class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition cursor-pointer rounded" href="#" title="View linked products">
+<span class="material-symbols-outlined text-[14px]">lunch_dining</span>
+<span>94 Products</span>
+</a>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jan 12, 2025</div>
+<div class="text-[11px] text-slate-400">08:30 AM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jul 02, 2025</div>
+<div class="text-[11px] text-slate-400">14:20 PM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition" title="View Products">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Category">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition" title="Delete / Archive Category">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Beverages -->
+<tr class="category-row hover:bg-slate-50/70 transition group" data-name="beverages" data-status="active">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
+                  #CAT-002
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 object-cover shadow-xs flex-shrink-0 rounded" data-alt="Artisanal hot cappuccino with intricate heart latte art in dark emerald ceramic cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIGTrq0e2-jI3jq4fdJ3aX7pj-Mr-fdtB-8F2pMq9JKE6LBfrZ-MTXs6LPa2ccPAff7uw0LJEldH6gm8sREazK9m5B4L2VHN4xA54vgYjErnWXg7HPpWvquz1MJFxbWLwMaP0b1sLeA7uCMzmx4_PFutrfyar7_QmfA4RtaPXnzHtGELUtLmz2eqPkq0m9R2e2WbrFYAhh-ApFAiwPHe7zQofQzsOLUl77OC0aOjk">
+<div class="min-w-0">
+<div class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Beverages</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_beverages_42c</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<a class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-blue-50 text-blue-800 hover:bg-blue-100 transition cursor-pointer rounded" href="#" title="View linked products">
+<span class="material-symbols-outlined text-[14px]">local_cafe</span>
+<span>48 Products</span>
+</a>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jan 14, 2025</div>
+<div class="text-[11px] text-slate-400">10:15 AM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jul 01, 2025</div>
+<div class="text-[11px] text-slate-400">18:45 PM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition" title="View Products">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Category">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition" title="Delete / Archive Category">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Desserts -->
+<tr class="category-row hover:bg-slate-50/70 transition group" data-name="desserts" data-status="active">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
+                  #CAT-003
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 object-cover shadow-xs flex-shrink-0 rounded" data-alt="Decadent slice of chocolate fudge cake with glossy ganache layers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChIQ5IRh-q3FLH0lJOd8nb0gGYWW_ZFGwgOxWWtIeh4G7_BzRPwigHbxEej6w9MXVvA98DHlE3qTJ3B0f7gJj2FAnXT5BVMfdGulHQ9gud2dANGSM1Tsm2avmtBiGtMYze_gkRvSGaETDrEq3OOHHuyoLMS_76tfwFGjIJsxgaArGRSQ2w5huxk2zVxCzPp86UePcPlwCB1wEpFLeqIXiu55x_Ysi8YlL1zfT7RxQ">
+<div class="min-w-0">
+<div class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Desserts</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_dessert_99e</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<a class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 transition cursor-pointer rounded" href="#" title="View linked products">
+<span class="material-symbols-outlined text-[14px]">cake</span>
+<span>32 Products</span>
+</a>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Feb 02, 2025</div>
+<div class="text-[11px] text-slate-400">11:00 AM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jun 28, 2025</div>
+<div class="text-[11px] text-slate-400">09:12 AM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition" title="View Products">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Category">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition" title="Delete / Archive Category">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Combos -->
+<tr class="category-row hover:bg-slate-50/70 transition group" data-name="combos" data-status="active">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
+                  #CAT-004
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 object-cover shadow-xs flex-shrink-0 rounded" data-alt="French fries and burger combo set restaurant photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtKOiW39bEjVeCuiBQjB4XioFQPco64XP-NBB1lxgLdvGRlRDrlRAy4OmW2PIY3n_582fR9TRQ9XD-Q4owZk8w3zjrbJZjV85BjO_CwY9wBIydPyqVhxUKUBG1OlHBega1UKjAqh6Cueg43Ry4iGRwzMH5qwOkw6vdLVy_RApb3k-P8i840if0_JryqwS_ZnNJYHeH6A_P6KEjamh6rzTdtoKlIReSefS2AlegyU">
+<div class="min-w-0">
+<div class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Combos</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_combos_77k</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<a class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer rounded" href="#" title="View linked products">
+<span class="material-symbols-outlined text-[14px]">fastfood</span>
+<span>13 Products</span>
+</a>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Feb 18, 2025</div>
+<div class="text-[11px] text-slate-400">14:10 PM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jul 02, 2025</div>
+<div class="text-[11px] text-slate-400">11:05 AM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition" title="View Products">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Category">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition" title="Delete / Archive Category">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Bakery & Pastry -->
+<tr class="category-row hover:bg-slate-50/70 transition group" data-name="bakery &amp; pastry" data-status="active">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
+                  #CAT-005
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 object-cover shadow-xs flex-shrink-0 rounded" data-alt="Clean appetizing bakery pastry and croissant on a minimalist light pastel background" src="https://lh3.googleusercontent.com/aida/ALJJyrCDIKwy8itFHPRBjyKKzxYtlWkK9I3_IWyE5Rpmm7vYJC5fTziBWrFmV96xyI_N4B8w5YcK6dxPv1Nyd3AWQoDRq2OHTY7aief7VUHyitd4toq7NcRG3-SSBA6fqby3nD_zllskbbe5uTHDIE6I2puePMHRHZ8G6DaXide8xOTguT7TBXm4YQL2aOfKkxXZuarUC1P-LoyGuQhktR05Eqwgele_lZHxRmYWzYJWYTgD">
+<div class="min-w-0">
+<div class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Bakery &amp; Pastry</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_bakery_31p</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<a class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-orange-50 text-orange-800 hover:bg-orange-100 transition cursor-pointer rounded" href="#" title="View linked products">
+<span class="material-symbols-outlined text-[14px]">bakery_dining</span>
+<span>24 Products</span>
+</a>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Mar 05, 2025</div>
+<div class="text-[11px] text-slate-400">09:40 AM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500">
+<div class="font-medium text-slate-800">Jun 30, 2025</div>
+<div class="text-[11px] text-slate-400">16:30 PM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition" title="View Products">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Category">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition" title="Delete / Archive Category">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Seasonal Specials (Archived / Soft-Deleted: removedAt set) -->
+<tr class="category-row bg-rose-50/20 hover:bg-rose-50/40 transition group opacity-85" data-name="seasonal specials" data-status="archived">
+<td class="py-3.5 px-4 text-center">
+<input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-slate-400 text-[11px]">
+                  #CAT-006
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0 border border-dashed border-slate-200 rounded">
+<span class="material-symbols-outlined text-xl">auto_awesome</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-600 line-through">Seasonal Specials</span>
+<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-rose-100 text-rose-700">Archived</span>
+</div>
+<div class="text-[11px] text-slate-400 font-mono mt-0.5">cld_cat_seasonal_null</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-500 rounded">
+<span class="material-symbols-outlined text-[14px]">link_off</span>
+<span>0 Products</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-slate-400">
+<div class="font-medium text-slate-600">Nov 15, 2024</div>
+<div class="text-[11px] text-slate-400">14:00 PM</div>
+</td>
+<td class="py-3.5 px-4 text-slate-400">
+<div class="font-medium text-slate-600">May 10, 2025</div>
+<div class="text-[11px] text-slate-400">11:18 AM</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-rose-100 text-rose-700 rounded" title="Soft-deleted on May 10, 2025">
+                    Removed: May 10, 2025
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-emerald-600 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded transition" title="Restore Category">
+<span class="material-symbols-outlined text-base">restore_from_trash</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition" title="Edit Item">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition" title="More">
+<span class="material-symbols-outlined text-base">more_vert</span>
+</button>
+</div>
+</td>
+</tr></tbody>
+</table>
+</div>
+<!-- Inventory Footer / Pagination Bar (Matching Screen 16) -->
+<div class="px-6 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600"><div class="flex items-center gap-2 font-medium">
+<span>Showing <strong class="text-slate-900">1 to 6</strong> of <strong class="text-slate-900">12</strong> categories</span>
+<span class="text-slate-300">•</span>
+<div class="flex items-center gap-1 text-slate-500">
+<span>Rows per page:</span>
+<select class="bg-slate-50 border-0 py-0.5 px-2 text-xs font-semibold rounded focus:ring-0 cursor-pointer">
+<option>6</option>
+<option>12</option>
+<option>24</option>
+</select>
+</div>
+</div>
+<!-- Pagination Buttons -->
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-[#00B074] text-white font-bold text-xs shadow-sm shadow-emerald-500/20">1</button>
+<button class="w-8 h-8 rounded hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">2</button>
+<button class="p-1.5 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div></div>
+</div>
+<!-- Grid View (Cards representation, toggled via View Switcher) -->
+<div class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="gridView"><!-- Card 1: Foods -->
+<div class="bg-white p-5 shadow-sm border border-slate-100 flex flex-col justify-between space-y-4 rounded">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASEC6nQUcVLzfFhLrfqvx5Ppi0y5R1dTYc4lFCMgeF7tj0R-HvSVVIzjRhyWLnaz5pi27h0tG-Ir1uGg0g7mT4f5kPoTYPnMQmOxHNacYTN3hszUV2eYkYz6yRjZHMQORr_wH5XBOAA3hHp7SXYAI10orUccYwJZhc_jiNdFZx2H-XyazSPnaikIA3PHqKWuq7mayRNCz2y-aOh-ICSw99fZh4fP4zvqIw2CDFILo">
+<div>
+<span class="text-[10px] font-mono text-slate-400 uppercase">#CAT-001</span>
+<h3 class="text-base font-extrabold text-slate-900">Foods</h3>
+<span class="text-[11px] font-mono text-slate-400">cld_cat_foods_01a</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+<span class="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">lunch_dining</span>
+              94 Products
+            </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-slate-400 hover:text-[#00B074]"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Card 2: Beverages -->
+<div class="bg-white p-5 shadow-sm border border-slate-100 flex flex-col justify-between space-y-4 rounded">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIGTrq0e2-jI3jq4fdJ3aX7pj-Mr-fdtB-8F2pMq9JKE6LBfrZ-MTXs6LPa2ccPAff7uw0LJEldH6gm8sREazK9m5B4L2VHN4xA54vgYjErnWXg7HPpWvquz1MJFxbWLwMaP0b1sLeA7uCMzmx4_PFutrfyar7_QmfA4RtaPXnzHtGELUtLmz2eqPkq0m9R2e2WbrFYAhh-ApFAiwPHe7zQofQzsOLUl77OC0aOjk">
+<div>
+<span class="text-[10px] font-mono text-slate-400 uppercase">#CAT-002</span>
+<h3 class="text-base font-extrabold text-slate-900">Beverages</h3>
+<span class="text-[11px] font-mono text-slate-400">cld_cat_beverages_42c</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+<span class="inline-flex items-center gap-1 font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">local_cafe</span>
+              48 Products
+            </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-slate-400 hover:text-[#00B074]"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Card 3: Bakery & Pastry -->
+<div class="bg-white p-5 shadow-sm border border-slate-100 flex flex-col justify-between space-y-4 rounded">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida/ALJJyrCDIKwy8itFHPRBjyKKzxYtlWkK9I3_IWyE5Rpmm7vYJC5fTziBWrFmV96xyI_N4B8w5YcK6dxPv1Nyd3AWQoDRq2OHTY7aief7VUHyitd4toq7NcRG3-SSBA6fqby3nD_zllskbbe5uTHDIE6I2puePMHRHZ8G6DaXide8xOTguT7TBXm4YQL2aOfKkxXZuarUC1P-LoyGuQhktR05Eqwgele_lZHxRmYWzYJWYTgD">
+<div>
+<span class="text-[10px] font-mono text-slate-400 uppercase">#CAT-005</span>
+<h3 class="text-base font-extrabold text-slate-900">Bakery &amp; Pastry</h3>
+<span class="text-[11px] font-mono text-slate-400">cld_cat_bakery_31p</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+<span class="inline-flex items-center gap-1 font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">bakery_dining</span>
+              24 Products
+            </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-slate-400 hover:text-[#00B074]"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1.5 text-slate-400 hover:text-rose-600"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div></div>
+</div>
+</main>
+<!-- END: MainCatalogArea -->
+</div>
+<!-- END: MainLayoutWrapper -->
+<script>
+  (function () {
+    const searchInput = document.getElementById('categorySearch');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const rows = document.querySelectorAll('.category-row');
+    const viewBtns = document.querySelectorAll('.view-btn');
+    const tableView = document.getElementById('tableView');
+    const gridView = document.getElementById('gridView');
+
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      rows.forEach((row) => {
+        const name = (row.getAttribute('data-name') || '').toLowerCase();
+        const status = (row.getAttribute('data-status') || '').toLowerCase();
+        const text = row.innerText.toLowerCase();
+        const matchesSearch = text.includes(query) || name.includes(query);
+        const matchesFilter = currentFilter === 'all' || status === currentFilter;
+        row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        currentFilter = pill.getAttribute('data-filter');
+        filterPills.forEach((p) => {
+          p.classList.remove('bg-[#002B24]', 'text-white', 'shadow-sm');
+          p.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        pill.classList.remove('bg-slate-100', 'text-slate-600');
+        pill.classList.add('bg-[#002B24]', 'text-white', 'shadow-sm');
+        applyFilters();
+      });
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.getAttribute('data-view');
+        viewBtns.forEach((b) => {
+          b.classList.remove('bg-white', 'text-[#002B24]', 'shadow-sm', 'font-bold');
+          b.classList.add('text-slate-500', 'font-medium');
+        });
+        btn.classList.add('bg-white', 'text-[#002B24]', 'shadow-sm', 'font-bold');
+        btn.classList.remove('text-slate-500', 'font-medium');
+
+        if (view === 'grid') {
+          tableView.classList.add('hidden');
+          gridView.classList.remove('hidden');
+        } else {
+          gridView.classList.add('hidden');
+          tableView.classList.remove('hidden');
+        }
+      });
+    });
+  })();
+</script>
+
+
+</body></html>

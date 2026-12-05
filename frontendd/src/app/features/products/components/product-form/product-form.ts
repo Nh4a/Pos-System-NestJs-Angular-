@@ -20,6 +20,7 @@ import {
 } from '../../../../models/product/create-product-form';
 import { noSpaceValidator } from '../../../../shared/validators/noSpace.validator';
 import { Product } from '../../../../models/product/product';
+import { CategoryService } from '../../../categories/services/category.service';
 
 @Component({
   selector: 'app-product-form',
@@ -30,6 +31,7 @@ import { Product } from '../../../../models/product/product';
 })
 export class ProductForm {
   private formBuilder = inject(FormBuilder);
+  public categoryService = inject(CategoryService)
   protected imagePreview: string | null = null;
   protected selectedFile: File | null = null;
   public product: InputSignal<Product | null> = input<Product | null>(null);
@@ -48,6 +50,8 @@ export class ProductForm {
       validators: [Validators.required, Validators.min(0.01)],
     }),
 
+    categoryId : new FormControl<number|null>(null),
+    
     stockQty: new FormControl(0, {
       nonNullable: true,
       validators: [Validators.required, Validators.min(1)],
