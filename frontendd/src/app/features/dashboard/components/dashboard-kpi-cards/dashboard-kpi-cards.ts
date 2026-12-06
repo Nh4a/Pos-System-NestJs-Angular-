@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { DashboardService } from '../../services/dashboard-service';
 
 @Component({
   selector: 'app-dashboard-kpi-cards',
@@ -12,6 +13,8 @@ import { RouterLink } from '@angular/router';
   },
 })
 export class DashboardKpiCards {
+  public dashboardService = inject(DashboardService);
+
   @Input() public grossRevenue: string = '$3,482.50';
   @Input() public revenueDelta: string = '+14.2%';
   @Input() public revenueSub: string = 'vs yesterday ($3,049.20)';

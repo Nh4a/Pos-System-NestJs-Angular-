@@ -1,29 +1,33 @@
-<main class="flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto bg-[#F4F7F6]" data-purpose="dashboard-main-view">
-
+<main
+  class="flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto bg-[#F4F7F6]"
+  data-purpose="dashboard-main-view"
+>
   <div class="p-6 flex flex-col gap-6 max-w-[1600px] w-full mx-auto pb-12">
-
     <!-- 1. Store Executive Dashboard Header & Controls Component -->
-    <app-dashboard-header 
+    <app-dashboard-header
       class="block w-full"
-      [currentDateLabel]="currentDateLabel()" 
+      [currentDateLabel]="currentDateLabel()"
       [activeTimeframe]="activeTimeframe()"
-      [canStepNext]="currentDateIndex() > 0" 
+      [canStepNext]="currentDateIndex() > 0"
       (timeframeChange)="onTimeframeChange($event)"
       (stepDate)="onStepDate($event)"
-      (openRegister)="showToast('Cash Register #1 is active and drawer is balanced with $250.00 float.')" 
+      (openRegister)="
+        showToast('Cash Register #1 is active and drawer is balanced with $250.00 float.')
+      "
     />
 
     <!-- 2. 4-Up Bento KPI Cards Component -->
-    <app-dashboard-kpi-cards class="block w-full" />
+    <app-dashboard-kpi-cards
+    />
 
     <!-- 3. Hourly Sales Velocity + Payment Methods Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       <div class="lg:col-span-8 flex flex-col">
-        <app-dashboard-sales-velocity 
+        <app-dashboard-sales-velocity
           class="block w-full h-full flex flex-col"
-          [hourlyBars]="hourlyBars" 
+          [hourlyBars]="hourlyBars"
           [hoveredIndex]="hoveredHourIndex()"
-          (hoverHour)="hoveredHourIndex.set($event)" 
+          (hoverHour)="hoveredHourIndex.set($event)"
         />
       </div>
       <div class="lg:col-span-4 flex flex-col">
@@ -37,12 +41,14 @@
         <app-dashboard-top-items class="block w-full h-full flex flex-col" [items]="topMenuItems" />
       </div>
       <div class="lg:col-span-6 flex flex-col">
-        <app-dashboard-recent-transactions 
+        <app-dashboard-recent-transactions
           class="block w-full h-full flex flex-col"
-          [transactions]="recentTransactions" 
+          [transactions]="recentTransactions"
           (viewReceipt)="openReceipt($event)"
-          (auditDrawer)="showToast('Auditing Register Drawer #1 (Sarah K.). All transactions match.')"
-          (viewAllOrders)="showToast('Opening Transactions Audit Log (148 orders)...')" 
+          (auditDrawer)="
+            showToast('Auditing Register Drawer #1 (Sarah K.). All transactions match.')
+          "
+          (viewAllOrders)="showToast('Opening Transactions Audit Log (148 orders)...')"
         />
       </div>
     </div>
@@ -51,26 +57,28 @@
     <app-dashboard-restock-banner class="block w-full" />
 
     <!-- 6. Bottom 4 Quick Action Launch Cards Component -->
-    <app-dashboard-quick-actions class="block w-full" (exportCsv)="showToast('Generating Shift Reconciliation CSV export for today...')" />
-
+    <app-dashboard-quick-actions
+      class="block w-full"
+      (exportCsv)="showToast('Generating Shift Reconciliation CSV export for today...')"
+    />
   </div>
 
   <!-- 7. Thermal Receipt Modal Component -->
-  <app-dashboard-receipt-modal 
-    [isOpen]="isReceiptModalOpen()" 
+  <app-dashboard-receipt-modal
+    [isOpen]="isReceiptModalOpen()"
     [receipt]="activeReceipt()"
-    [currentDateLabel]="currentDateLabel()" 
-    (close)="closeReceipt()" 
-    (print)="printReceipt()" 
+    [currentDateLabel]="currentDateLabel()"
+    (close)="closeReceipt()"
+    (print)="printReceipt()"
   />
 
   <!-- 8. Feedback Toast Notification -->
   @if (toastMessage(); as msg) {
     <div
-      class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 duration-200">
+      class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 duration-200"
+    >
       <span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
       <span>{{ msg }}</span>
     </div>
   }
-
 </main>

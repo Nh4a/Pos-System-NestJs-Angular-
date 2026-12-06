@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   HourlyBarItem,
@@ -16,6 +16,7 @@ import { DashboardRecentTransactions } from '../../components/dashboard-recent-t
 import { DashboardRestockBanner } from '../../components/dashboard-restock-banner/dashboard-restock-banner';
 import { DashboardQuickActions } from '../../components/dashboard-quick-actions/dashboard-quick-actions';
 import { DashboardReceiptModal } from '../../components/dashboard-receipt-modal/dashboard-receipt-modal';
+import { DashboardService } from '../../services/dashboard-service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -38,9 +39,14 @@ import { DashboardReceiptModal } from '../../components/dashboard-receipt-modal/
     class: 'flex-1 flex flex-col min-h-0 min-w-0 w-full h-full overflow-hidden',
   },
 })
-export class DashboardPage {
+export class DashboardPage implements OnInit {
+  public dashboardService = inject(DashboardService);
   // Timeframe filter state
   public activeTimeframe = signal<TimeframeOption>('today');
+
+  ngOnInit(): void {
+    this.dashboardService.fetchRevenue();
+  }
 
   // Date stepper state
   public currentDateIndex = signal<number>(0);

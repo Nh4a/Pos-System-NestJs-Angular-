@@ -9,6 +9,23 @@ export interface HourlyBarItem {
   label?: string;
 }
 
+export interface GrossRevenue {
+  current: RevenueData;
+  previous: RevenueData;
+  comparison: {
+    difference: number;
+    percentage: number;
+    trend: 'up' | 'down' | 'unchange';
+  };
+}
+
+interface RevenueData {
+  orderCount: number;
+  revenue: number;
+  startDate: Date;
+  endDate: Date;
+}
+
 export interface TopMenuItem {
   rank: number;
   name: string;

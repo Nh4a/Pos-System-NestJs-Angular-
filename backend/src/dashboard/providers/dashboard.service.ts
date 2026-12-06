@@ -1,4 +1,13 @@
 import { Injectable } from '@nestjs/common';
+import { OrderService } from '../../orders/providers/order.service.js';
+import { OrderSummaryQueryDto } from '../../orders/dtos/order-summary-query.dto.js';
 
 @Injectable()
-export class DashboardService {}
+export class DashboardService {
+  constructor(private readonly orderService: OrderService) {}
+
+  public getOrderSummary(query: OrderSummaryQueryDto) {
+    return this.orderService.getOrderSummary(query);
+  }
+}
+// getOrderSummary

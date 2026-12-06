@@ -7,12 +7,12 @@ import {
 import { Repository } from 'typeorm';
 import { Order } from '../order.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
-import { NotFoundError } from 'rxjs';
 import { CreateOrderDto } from '../dtos/create-order.dto.js';
 import { OrderItemService } from '../../orders-item/providers/order-item.service.js';
 import { DataSource } from 'typeorm';
-import { Product } from '../../product/product.entity.js';
 import { ProductService } from '../../product/providers/product.service.js';
+import { GetOrderSummaryProvider } from './get-order-summary.provider.js';
+import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
 
 @Injectable()
 export class OrderService {
@@ -22,6 +22,7 @@ export class OrderService {
     private readonly orderItemService: OrderItemService,
     private readonly dataSource: DataSource,
     private readonly productService: ProductService,
+    private readonly orderSummaryService: GetOrderSummaryProvider,
   ) {}
 
   // createorder
@@ -108,5 +109,9 @@ export class OrderService {
       }
       throw new InternalServerErrorException('Server error');
     }
+  }
+
+  public async getOrderSummary(query: OrderSummaryQueryDto) {
+    return await this.orderSummaryService.execute(query);
   }
 }

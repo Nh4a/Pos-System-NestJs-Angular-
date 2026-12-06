@@ -1,4 +1,13 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
+import { DashboardService } from './providers/dashboard.service.js';
+import { OrderSummaryQueryDto } from '../orders/dtos/order-summary-query.dto.js';
 
-@Controller('dashboard')
-export class DashboardController {}
+@Controller('api/dashboard')
+export class DashboardController {
+  constructor(private readonly dashboardService: DashboardService) {}
+
+  @Get('order-summary')
+  public get(@Param() getOrderSummaryDto: OrderSummaryQueryDto) {
+    return this.dashboardService.getOrderSummary(getOrderSummaryDto);
+  }
+}
