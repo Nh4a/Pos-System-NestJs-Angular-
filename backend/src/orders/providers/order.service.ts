@@ -13,6 +13,7 @@ import { DataSource } from 'typeorm';
 import { ProductService } from '../../product/providers/product.service.js';
 import { GetOrderSummaryProvider } from './get-order-summary.provider.js';
 import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
+import { GetOrderStatsByPeriodService } from './get-order-stats-by-period.service.js';
 
 @Injectable()
 export class OrderService {
@@ -23,6 +24,7 @@ export class OrderService {
     private readonly dataSource: DataSource,
     private readonly productService: ProductService,
     private readonly orderSummaryService: GetOrderSummaryProvider,
+    private readonly getOrderStatsByPeriodService: GetOrderStatsByPeriodService,
   ) {}
 
   // createorder
@@ -113,5 +115,9 @@ export class OrderService {
 
   public async getOrderSummary(query: OrderSummaryQueryDto) {
     return await this.orderSummaryService.execute(query);
+  }
+
+  public async getOrderStatsByPeriod(dto: OrderSummaryQueryDto) {
+    return await this.getOrderStatsByPeriodService.getOrderStatsByPeriod(dto);
   }
 }

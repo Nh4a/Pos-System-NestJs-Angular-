@@ -5,20 +5,53 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
 import { DateTime } from 'luxon';
 import { TIME_ZONE } from '../../common/constants/date-time.constant.js';
+import { GetDateRang } from './get-date-rang.js';
 
 @Injectable()
 export class GetOrderStatsByPeriodService {
   constructor(
     @InjectRepository(Order)
     private readonly orderRepo: Repository<Order>,
+    private readonly getDateRangProvider: GetDateRang,
   ) {}
 
-  public getOrderStats(query: OrderSummaryQueryDto) {
-    let groupBy: 'hour' | 'day' | 'month' = 'hour';
+  public async getOrderStatsByPeriod(
+    orderSummaryQueryDto: OrderSummaryQueryDto,
+  ) {
+    try {
+      const period = this.getOrderStats(orderSummaryQueryDto);
+      const { currentStart, currentEnd } =
+        this.getDateRangProvider.getDateRang(orderSummaryQueryDto);
+      console.log(period);
 
-    switch (query.period) {
+      const result = await this.orderRepo.query(
+        `
+          SELECT 
+            TO_CHAR(
+              DATE_TRUNC($1, "createdAt"), 
+              'DD-MM-YY HH24-MM-SS'
+            ) as period,
+             COUNT(*) AS totalOrder, SUM("total") AS total
+          FROM orders
+          WHERE 
+            "createdAt" >= $2 AND "createdAt" < $3
+          GROUP BY period;
+        `,
+        [period, currentStart, currentEnd],
+      );
+      console.log('result', result);
+    } catch (error) {
+      console.error('getOrderStatsByPeriodService', error);
+    }
+  }
+
+  public getOrderStats(query: OrderSummaryQueryDto) {
+    let groupBy: 'hours' | 'day' | 'month' = 'hours';
+
+    console.log('getOrderStats', query);
+    switch (query?.period ?? 'today') {
       case 'today':
-        groupBy = 'hour';
+        groupBy = 'hours';
         break;
 
       case 'week':
@@ -54,7 +87,7 @@ export class GetOrderStatsByPeriodService {
         const diffDays = endDate.diff(startDate, 'days').days;
 
         if (diffDays <= 3) {
-          groupBy = 'hour';
+          groupBy = 'hours';
         } else if (diffDays <= 120) {
           groupBy = 'day';
         } else {
@@ -65,9 +98,7 @@ export class GetOrderStatsByPeriodService {
       }
     }
 
-    return {
-      groupBy,
-    };
+    return groupBy;
   }
 
   // tomorow implement query from database

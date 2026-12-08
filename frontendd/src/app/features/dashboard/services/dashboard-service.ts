@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, computed, inject, Injectable, signal } from '@angular/core';
 import { GrossRevenue } from '../models/dashboard.model';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -15,18 +15,20 @@ export class DashboardService {
     startDate?: string,
     endDate?: string,
   ) {
-    this.httpClient
-      .get<GrossRevenue>(
-        this.API_URL +
-          `order-summary?period=${period}?
-        startDate=${startDate}?endDate=${endDate}`,
-      )
-      .subscribe({
-        next: (response) => {
-          this.grossRevenue.set(response);
-          console.log(this.grossRevenue());
-        },
-      });
+    const query = new HttpParams();
+    query.append('period', period);
+    if (startDate && endDate) {
+      query.append('startDate', startDate);
+      query.append('endDate', endDate);
+    }
+    query.append('period', period);
+    // ?period=${period}?startDate=${startDate??null}?endDate=${endDate??null}
+    this.httpClient.get<GrossRevenue>(this.API_URL + `order-summary`, { params: query }).subscribe({
+      next: (response) => {
+        this.grossRevenue.set(response);
+        console.log(this.grossRevenue());
+      },
+    });
   }
 
   public aov = computed(() => {

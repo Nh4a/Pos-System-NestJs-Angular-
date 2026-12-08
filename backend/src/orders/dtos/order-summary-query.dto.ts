@@ -1,4 +1,4 @@
-import { IsDateString, IsIn, isIn, IsOptional } from 'class-validator';
+import { IsDateString, IsIn, IsOptional } from 'class-validator';
 
 export class OrderSummaryQueryDto {
   @IsOptional()

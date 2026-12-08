@@ -21,6 +21,7 @@ export class GetOrderSummaryProvider {
   ) {}
 
   public async execute(getOrderSummaryDto: OrderSummaryQueryDto) {
+    console.log('execute(getOrderSummaryDto: OrderSummaryQueryDto)', getOrderSummaryDto)
     const { currentEnd, currentStart, previousEnd, previousStart } =
       this.getDateRangProvider.getDateRang(getOrderSummaryDto);
 
