@@ -9,6 +9,12 @@ export interface HourlyBarItem {
   label?: string;
 }
 
+export interface RevenueChartData {
+  totalorder: number;
+  total: number;
+  label: string;
+}
+
 export interface GrossRevenue {
   current: RevenueData;
   previous: RevenueData;

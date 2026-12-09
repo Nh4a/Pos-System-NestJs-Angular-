@@ -40,7 +40,6 @@ export class ProductController {
     @Body() createProductDto: CreateProductDto,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    console.log();
     return this.productService.createOneProduct(createProductDto, file);
   }
 

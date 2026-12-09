@@ -21,7 +21,6 @@ export class GetOrderSummaryProvider {
   ) {}
 
   public async execute(getOrderSummaryDto: OrderSummaryQueryDto) {
-    console.log('execute(getOrderSummaryDto: OrderSummaryQueryDto)', getOrderSummaryDto)
     const { currentEnd, currentStart, previousEnd, previousStart } =
       this.getDateRangProvider.getDateRang(getOrderSummaryDto);
 
@@ -33,13 +32,9 @@ export class GetOrderSummaryProvider {
     const diff = current.revenue - previous.revenue;
     const orderDiff = current.orderCount - previous.orderCount;
     const percentage =
-      previous.revenue > 0
-        ? Number(((diff / previous.revenue) * 100).toFixed(2))
-        : 0;
+      previous.revenue > 0 ? Number((diff / previous.revenue) * 100) : 0;
     const orderPercentage =
-      previous.order > 0
-        ? Number(((orderDiff / previous.orderCount) * 100).toFixed(2))
-        : 0;
+      previous.order > 0 ? Number((orderDiff / previous.orderCount) * 100) : 0;
 
     return {
       current: {
@@ -73,7 +68,6 @@ export class GetOrderSummaryProvider {
         `,
         [startDate, endDate],
       );
-      console.log('result', result);
       return result[0];
       //   return result;
     } catch (error) {

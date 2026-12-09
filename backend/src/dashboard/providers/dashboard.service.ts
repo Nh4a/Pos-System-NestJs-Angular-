@@ -4,10 +4,17 @@ import { OrderSummaryQueryDto } from '../../orders/dtos/order-summary-query.dto.
 
 @Injectable()
 export class DashboardService {
-  constructor(private readonly orderService: OrderService) {}
+  constructor(
+    private readonly orderService: OrderService
+  ) {}
 
   public getOrderSummary(query: OrderSummaryQueryDto) {
     return this.orderService.getOrderSummary(query);
   }
+
+  public getRevenueChart(query: OrderSummaryQueryDto){
+    this.orderService.getOrderStatsByPeriod(query)
+  }
+
 }
 // getOrderSummary

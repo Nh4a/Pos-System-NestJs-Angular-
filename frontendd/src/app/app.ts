@@ -2,11 +2,12 @@ import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PosService } from './features/pos/services/pos.service';
+import { RevenueChart } from './features/dashboard/components/revenue-chart/revenue-chart';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, RevenueChart],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HourlyBarItem } from '../../models/dashboard.model';
+import { RevenueChart } from '../revenue-chart/revenue-chart';
 
 @Component({
   selector: 'app-dashboard-sales-velocity',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevenueChart],
   templateUrl: './dashboard-sales-velocity.html',
   host: {
     class: 'block w-full h-full flex flex-col',

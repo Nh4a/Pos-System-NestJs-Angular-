@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, computed, inject, Injectable, signal } from '@angular/core';
-import { GrossRevenue } from '../models/dashboard.model';
+import { GrossRevenue, RevenueChartData } from '../models/dashboard.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { RevenueChart } from '../components/revenue-chart/revenue-chart';
 
 @Injectable({
   providedIn: 'root',
@@ -9,21 +10,19 @@ export class DashboardService {
   private readonly httpClient = inject(HttpClient);
   public grossRevenue = signal<GrossRevenue | null>(null);
   private API_URL = 'http://localhost:3000/api/dashboard/';
+  public revenueChart?: RevenueChartData[];
 
   public fetchRevenue(
-    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
     startDate?: string,
     endDate?: string,
   ) {
-    const query = new HttpParams();
-    query.append('period', period);
+    let params = new HttpParams().set('period', period);
+
     if (startDate && endDate) {
-      query.append('startDate', startDate);
-      query.append('endDate', endDate);
+      params = params.set('startDate', startDate).set('endDate', endDate);
     }
-    query.append('period', period);
-    // ?period=${period}?startDate=${startDate??null}?endDate=${endDate??null}
-    this.httpClient.get<GrossRevenue>(this.API_URL + `order-summary`, { params: query }).subscribe({
+    this.httpClient.get<GrossRevenue>(this.API_URL + `order-summary`, { params }).subscribe({
       next: (response) => {
         this.grossRevenue.set(response);
         console.log(this.grossRevenue());
@@ -38,4 +37,26 @@ export class DashboardService {
 
     return 0;
   });
+
+  public fetchRevenueChart(
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
+    startDate?: string,
+    endDate?: string,
+  ) {
+    let params = new HttpParams().set('period', period);
+
+    if (startDate && endDate) {
+      params = params.set('startDate', startDate).set('endDate', endDate);
+    }
+
+    this.httpClient.get(this.API_URL + 'revenue-chart', { params }).subscribe({
+      next: (response) => {
+        console.log('revenue chart', response);
+        // this.revenueChart = response;
+      },
+      error: (er) => {
+        console.error(er)
+      },
+    });
+  }
 }

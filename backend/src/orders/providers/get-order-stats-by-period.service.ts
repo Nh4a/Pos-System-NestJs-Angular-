@@ -22,24 +22,28 @@ export class GetOrderStatsByPeriodService {
       const period = this.getOrderStats(orderSummaryQueryDto);
       const { currentStart, currentEnd } =
         this.getDateRangProvider.getDateRang(orderSummaryQueryDto);
-      console.log(period);
 
+      console.log(orderSummaryQueryDto);
       const result = await this.orderRepo.query(
         `
           SELECT 
+            COUNT(*) AS totalOrder, SUM("total") AS total,
             TO_CHAR(
-              DATE_TRUNC($1, "createdAt"), 
-              'DD-MM-YY HH24-MM-SS'
-            ) as period,
-             COUNT(*) AS totalOrder, SUM("total") AS total
+              DATE_TRUNC($1, "createdAt"),
+              CASE $1
+                WHEN 'hours' THEN 'HH24'
+                WHEN 'day' THEN 'Dy'
+                WHEN 'month' THEN 'Mon'
+              END
+            ) AS label
           FROM orders
           WHERE 
             "createdAt" >= $2 AND "createdAt" < $3
-          GROUP BY period;
+          GROUP BY DATE_TRUNC($1, "createdAt");
         `,
         [period, currentStart, currentEnd],
       );
-      console.log('result', result);
+      return result;
     } catch (error) {
       console.error('getOrderStatsByPeriodService', error);
     }
@@ -48,7 +52,6 @@ export class GetOrderStatsByPeriodService {
   public getOrderStats(query: OrderSummaryQueryDto) {
     let groupBy: 'hours' | 'day' | 'month' = 'hours';
 
-    console.log('getOrderStats', query);
     switch (query?.period ?? 'today') {
       case 'today':
         groupBy = 'hours';
