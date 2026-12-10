@@ -14,5 +14,5 @@ export class DashboardController {
   @Get('revenue-chart')
   public getRevenueChart(@Query() getOrderSummaryDto: OrderSummaryQueryDto) {
     return this.dashboardService.getRevenueChart(getOrderSummaryDto);
-  }
+  }                      
 }

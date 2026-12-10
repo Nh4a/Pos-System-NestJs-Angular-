@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  effect,
+  ElementRef,
+  inject,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
 
 import { Chart, ChartConfiguration, registerables } from 'chart.js';
 import { DashboardService } from '../../services/dashboard-service';
@@ -20,12 +29,17 @@ export class RevenueChart implements AfterViewInit, OnDestroy {
 
   chart?: Chart;
 
+  constructor() {
+    effect(() => {
+      const dt = this.dashboardService.revenueChart();
+      this.updateChart(dt);
+    });
+  }
+
   ngAfterViewInit(): void {
     this.createChart();
 
     this.dashboardService.fetchRevenueChart('year');
-
-    this.updateChart(this.dashboardService.revenueChart ?? []);
   }
 
   createChart(): void {
@@ -72,7 +86,7 @@ export class RevenueChart implements AfterViewInit, OnDestroy {
     this.chart.data.labels = data.map((item) => item.label);
     this.chart.data.datasets[0].data = data.map((item) => item.total);
 
-    console.log('data', data)
+    console.log('data', data);
     this.chart.update();
   }
 }

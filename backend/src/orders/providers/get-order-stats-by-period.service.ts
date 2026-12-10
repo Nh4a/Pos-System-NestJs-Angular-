@@ -6,6 +6,7 @@ import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
 import { DateTime } from 'luxon';
 import { TIME_ZONE } from '../../common/constants/date-time.constant.js';
 import { GetDateRang } from './get-date-rang.js';
+import { OrderStatsResponse } from '../dtos/responses/order-stats.dto.js';
 
 @Injectable()
 export class GetOrderStatsByPeriodService {
@@ -24,10 +25,10 @@ export class GetOrderStatsByPeriodService {
         this.getDateRangProvider.getDateRang(orderSummaryQueryDto);
 
       console.log(orderSummaryQueryDto);
-      const result = await this.orderRepo.query(
+      const result = (await this.orderRepo.query(
         `
           SELECT 
-            COUNT(*) AS totalOrder, SUM("total") AS total,
+            COUNT(*) AS "totalOrder", SUM("total") AS total,
             TO_CHAR(
               DATE_TRUNC($1, "createdAt"),
               CASE $1
@@ -42,8 +43,17 @@ export class GetOrderStatsByPeriodService {
           GROUP BY DATE_TRUNC($1, "createdAt");
         `,
         [period, currentStart, currentEnd],
-      );
-      return result;
+      )) as OrderStatsResponse[];
+
+      console.log(result);
+
+      return result.map((item) => {
+        return {
+          ...item,
+          total: Number(item.total),
+          totalOrder: Number(item.totalOrder),
+        };
+      });
     } catch (error) {
       console.error('getOrderStatsByPeriodService', error);
     }

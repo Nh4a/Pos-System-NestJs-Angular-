@@ -9,7 +9,6 @@ import {
 } from '../../models/dashboard.model';
 import { DashboardHeader } from '../../components/dashboard-header/dashboard-header';
 import { DashboardKpiCards } from '../../components/dashboard-kpi-cards/dashboard-kpi-cards';
-import { DashboardSalesVelocity } from '../../components/dashboard-sales-velocity/dashboard-sales-velocity';
 import { DashboardPaymentMethods } from '../../components/dashboard-payment-methods/dashboard-payment-methods';
 import { DashboardTopItems } from '../../components/dashboard-top-items/dashboard-top-items';
 import { DashboardRecentTransactions } from '../../components/dashboard-recent-transactions/dashboard-recent-transactions';
@@ -17,6 +16,7 @@ import { DashboardRestockBanner } from '../../components/dashboard-restock-banne
 import { DashboardQuickActions } from '../../components/dashboard-quick-actions/dashboard-quick-actions';
 import { DashboardReceiptModal } from '../../components/dashboard-receipt-modal/dashboard-receipt-modal';
 import { DashboardService } from '../../services/dashboard-service';
+import { RevenueChart } from '../../components/revenue-chart/revenue-chart';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -25,14 +25,14 @@ import { DashboardService } from '../../services/dashboard-service';
     CommonModule,
     DashboardHeader,
     DashboardKpiCards,
-    DashboardSalesVelocity,
     DashboardPaymentMethods,
     DashboardTopItems,
     DashboardRecentTransactions,
     DashboardRestockBanner,
     DashboardQuickActions,
     DashboardReceiptModal,
-  ],
+    RevenueChart
+],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.css',
   host: {

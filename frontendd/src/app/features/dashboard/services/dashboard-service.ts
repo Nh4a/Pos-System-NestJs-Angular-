@@ -10,7 +10,7 @@ export class DashboardService {
   private readonly httpClient = inject(HttpClient);
   public grossRevenue = signal<GrossRevenue | null>(null);
   private API_URL = 'http://localhost:3000/api/dashboard/';
-  public revenueChart?: RevenueChartData[];
+  public revenueChart = signal<RevenueChartData[]>([]);
 
   public fetchRevenue(
     period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
@@ -49,13 +49,14 @@ export class DashboardService {
       params = params.set('startDate', startDate).set('endDate', endDate);
     }
 
-    this.httpClient.get(this.API_URL + 'revenue-chart', { params }).subscribe({
+    this.httpClient.get<RevenueChartData[]>(this.API_URL + 'revenue-chart', { params }).subscribe({
       next: (response) => {
         console.log('revenue chart', response);
-        // this.revenueChart = response;
+        this.revenueChart.set(response);
+        console.log(this.revenueChart);
       },
       error: (er) => {
-        console.error(er)
+        console.error(er);
       },
     });
   }

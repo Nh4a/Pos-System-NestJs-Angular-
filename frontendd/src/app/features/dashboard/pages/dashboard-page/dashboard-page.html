@@ -22,13 +22,8 @@
 
     <!-- 3. Hourly Sales Velocity + Payment Methods Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div class="lg:col-span-8 flex flex-col">
-        <app-dashboard-sales-velocity
-          class="block w-full h-full flex flex-col"
-          [hourlyBars]="hourlyBars"
-          [hoveredIndex]="hoveredHourIndex()"
-          (hoverHour)="hoveredHourIndex.set($event)"
-        />
+      <div class="lg:col-span-8 flex flex-col h-full ">
+        <app-revenue-chart></app-revenue-chart>
       </div>
       <div class="lg:col-span-4 flex flex-col">
         <app-dashboard-payment-methods class="block w-full h-full flex flex-col" />

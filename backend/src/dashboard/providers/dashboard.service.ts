@@ -13,7 +13,7 @@ export class DashboardService {
   }
 
   public getRevenueChart(query: OrderSummaryQueryDto){
-    this.orderService.getOrderStatsByPeriod(query)
+    return this.orderService.getOrderStatsByPeriod(query)
   }
 
 }

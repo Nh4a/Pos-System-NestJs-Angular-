@@ -13,35 +13,9 @@
     </div>
 
     <!-- Circular Donut Chart with Centered Total -->
-    <div class="flex items-center justify-center my-4">
+    <div class="h-50 flex items-center w-full justify-center my-4">
       
-      <div class="relative w-44 h-44 flex items-center justify-center">
-        
-        <!-- SVG Donut Chart -->
-        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-          <!-- Background ring -->
-          <circle cx="50" cy="50" r="38" stroke="#f1f5f9" stroke-width="13" fill="none" />
-          
-          <!-- Cash Segment (45%) -> stroke-dasharray="107 132" -->
-          <circle cx="50" cy="50" r="38" stroke="#00B074" stroke-width="13" fill="none"
-            stroke-dasharray="107 132" stroke-dashoffset="0" stroke-linecap="round" />
-          
-          <!-- ABA Mobile Pay (35%) -> stroke-dasharray="83 156" -->
-          <circle cx="50" cy="50" r="38" stroke="#06B6D4" stroke-width="13" fill="none"
-            stroke-dasharray="83 156" stroke-dashoffset="-107" stroke-linecap="round" />
-          
-          <!-- KHQR / Bakong (20%) -> stroke-dasharray="48 191" -->
-          <circle cx="50" cy="50" r="38" stroke="#F43F5E" stroke-width="13" fill="none"
-            stroke-dasharray="48 191" stroke-dashoffset="-190" stroke-linecap="round" />
-        </svg>
-
-        <!-- Donut Center Label -->
-        <div class="absolute flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">TOTAL</span>
-          <span class="text-lg font-black text-slate-900 leading-tight">{{ totalAmount }}</span>
-          <span class="text-[10px] font-semibold text-slate-400">{{ totalTxns }} txns</span>
-        </div>
-      </div>
+      <canvas #donut></canvas>       
     </div>
 
     <!-- Payment Breakdown Items -->
