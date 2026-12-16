@@ -32,7 +32,7 @@ export class RevenueChart implements AfterViewInit, OnDestroy {
   constructor() {
     effect(() => {
       const dt = this.dashboardService.revenueChart();
-      this.updateChart(dt);
+      this.updateChart(dt.revenueList);
     });
   }
 

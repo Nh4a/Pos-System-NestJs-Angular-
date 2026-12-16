@@ -9,6 +9,10 @@ export interface HourlyBarItem {
   label?: string;
 }
 
+export interface RevenueChartReponse {
+  groupBy: string;
+  revenueList: RevenueChartData[];
+}
 export interface RevenueChartData {
   totalorder: number;
   total: number;
@@ -71,4 +75,10 @@ export interface PaymentChannelBreakdown {
   totalAmount: string;
   totalTxns: number;
   drawerFloat: string;
+}
+
+export interface PaymentMethodChart {
+  paymentMethod: string;
+  totalorders: number;
+  totalbalance: number;
 }

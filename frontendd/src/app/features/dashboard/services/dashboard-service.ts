@@ -1,5 +1,10 @@
 import { ChangeDetectorRef, computed, inject, Injectable, signal } from '@angular/core';
-import { GrossRevenue, RevenueChartData } from '../models/dashboard.model';
+import {
+  GrossRevenue,
+  PaymentMethodChart,
+  RevenueChartData,
+  RevenueChartReponse,
+} from '../models/dashboard.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { RevenueChart } from '../components/revenue-chart/revenue-chart';
 
@@ -10,7 +15,8 @@ export class DashboardService {
   private readonly httpClient = inject(HttpClient);
   public grossRevenue = signal<GrossRevenue | null>(null);
   private API_URL = 'http://localhost:3000/api/dashboard/';
-  public revenueChart = signal<RevenueChartData[]>([]);
+  public revenueChart = signal<RevenueChartReponse>({ groupBy: '', revenueList: [] });
+  public paymentMethodChartData = signal<PaymentMethodChart[]>([]);
 
   public fetchRevenue(
     period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
@@ -38,6 +44,15 @@ export class DashboardService {
     return 0;
   });
 
+  public totalOrderBalance = computed(() => {
+    const result = this.paymentMethodChartData();
+    return result.reduce((prev, current) => prev + current.totalbalance, 0);
+  });
+
+  public caculatePercenTag(x: number) {
+    return ((x / this.totalOrderBalance()) * 100).toFixed(2) ;
+  }
+
   public fetchRevenueChart(
     period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
     startDate?: string,
@@ -49,7 +64,7 @@ export class DashboardService {
       params = params.set('startDate', startDate).set('endDate', endDate);
     }
 
-    this.httpClient.get<RevenueChartData[]>(this.API_URL + 'revenue-chart', { params }).subscribe({
+    this.httpClient.get<RevenueChartReponse>(this.API_URL + 'revenue-chart', { params }).subscribe({
       next: (response) => {
         console.log('revenue chart', response);
         this.revenueChart.set(response);
@@ -59,5 +74,28 @@ export class DashboardService {
         console.error(er);
       },
     });
+  }
+  public fetchOrderPaymentMethods(
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
+    startDate?: string,
+    endDate?: string,
+  ) {
+    let params = new HttpParams().set('period', period);
+
+    if (startDate && endDate) {
+      params = params.set('startDate', startDate).set('endDate', endDate);
+    }
+
+    this.httpClient
+      .get<PaymentMethodChart[]>(this.API_URL + 'order-payment-method-total', { params })
+      .subscribe({
+        next: (response) => {
+          this.paymentMethodChartData.set(response);
+          console.log('paymentMethodChartData', this.paymentMethodChartData());
+        },
+        error: (er) => {
+          console.error(er);
+        },
+      });
   }
 }

@@ -14,6 +14,7 @@ import { ProductService } from '../../product/providers/product.service.js';
 import { GetOrderSummaryProvider } from './get-order-summary.provider.js';
 import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
 import { GetOrderStatsByPeriodService } from './get-order-stats-by-period.service.js';
+import { GetOrderPaymentMethodTotals } from './get-order-payment-method-totals.js';
 
 @Injectable()
 export class OrderService {
@@ -25,6 +26,7 @@ export class OrderService {
     private readonly productService: ProductService,
     private readonly orderSummaryService: GetOrderSummaryProvider,
     private readonly getOrderStatsByPeriodService: GetOrderStatsByPeriodService,
+    private readonly getOrderPaymentMethodTotals: GetOrderPaymentMethodTotals,
   ) {}
 
   // createorder
@@ -119,5 +121,11 @@ export class OrderService {
 
   public async getOrderStatsByPeriod(dto: OrderSummaryQueryDto) {
     return await this.getOrderStatsByPeriodService.getOrderStatsByPeriod(dto);
+  }
+
+  public async getOrderPaymentMethodTotal(dto: OrderSummaryQueryDto) {
+    return await this.getOrderPaymentMethodTotals.getOrderPaymentMethodTotal(
+      dto,
+    );
   }
 }

@@ -45,15 +45,16 @@ export class GetOrderStatsByPeriodService {
         [period, currentStart, currentEnd],
       )) as OrderStatsResponse[];
 
-      console.log(result);
-
-      return result.map((item) => {
-        return {
-          ...item,
-          total: Number(item.total),
-          totalOrder: Number(item.totalOrder),
-        };
-      });
+      return {
+        groupBy: period,
+        revenueList: result.map((item) => {
+          return {
+            ...item,
+            total: Number(item.total),
+            totalOrder: Number(item.totalOrder),
+          };
+        }),
+      };
     } catch (error) {
       console.error('getOrderStatsByPeriodService', error);
     }

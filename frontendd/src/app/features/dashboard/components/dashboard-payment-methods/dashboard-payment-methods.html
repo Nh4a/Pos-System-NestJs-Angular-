@@ -1,5 +1,6 @@
-<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full">
-  
+<div
+  class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full"
+>
   <div>
     <!-- Title & Settings Filter Icon -->
     <div class="flex items-center justify-between mb-4">
@@ -7,69 +8,50 @@
         <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Payment Methods</h2>
         <p class="text-xs text-slate-500 mt-0.5">Register drawer reconciliation breakdown</p>
       </div>
-      <button type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition cursor-pointer" title="Filter Payment Channels">
+      <button
+        type="button"
+        class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+        title="Filter Payment Channels"
+      >
         <span class="material-symbols-outlined text-[20px]">tune</span>
       </button>
     </div>
 
     <!-- Circular Donut Chart with Centered Total -->
     <div class="h-50 flex items-center w-full justify-center my-4">
-      
-      <canvas #donut></canvas>       
+      <canvas #donut></canvas>
     </div>
-
     <!-- Payment Breakdown Items -->
     <div class="space-y-3 mt-4">
-      
-      <!-- Cash -->
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-[#00B074]"></span>
-          <span class="font-bold text-slate-800">Cash</span>
-          <span class="text-slate-400 text-[11px]">(68 orders)</span>
+      @for (item of dashboardService.paymentMethodChartData(); track $index) {
+        <div
+          class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs"
+        >
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span>
+            <span class="font-bold text-slate-800">{{item.paymentMethod.toLocaleUpperCase()}}</span>
+            <span class="text-slate-400 text-[11px]">{{item.totalorders}}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900">${{item.totalbalance}}</span>
+            <span
+              class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-cyan-50 text-cyan-700 border border-cyan-200"
+              >{{dashboardService.caculatePercenTag(item.totalbalance)}} %</span
+            >
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="font-extrabold text-slate-900">$1,567.12</span>
-          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">45.0%</span>
-        </div>
-      </div>
-
-      <!-- ABA Mobile Pay -->
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span>
-          <span class="font-bold text-slate-800">ABA Mobile Pay</span>
-          <span class="text-slate-400 text-[11px]">(52 orders)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="font-extrabold text-slate-900">$1,218.88</span>
-          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-cyan-50 text-cyan-700 border border-cyan-200">35.0%</span>
-        </div>
-      </div>
-
-      <!-- KHQR / Bakong -->
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 border border-slate-100 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-[#F43F5E]"></span>
-          <span class="font-bold text-slate-800">KHQR / Bakong</span>
-          <span class="text-slate-400 text-[11px]">(28 orders)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="font-extrabold text-slate-900">$696.50</span>
-          <span class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-rose-50 text-rose-700 border border-rose-200">20.0%</span>
-        </div>
-      </div>
-
+      }
     </div>
   </div>
 
   <!-- Drawer Balance Status Pill -->
-  <div class="mt-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between shadow-2xs">
+  <div
+    class="mt-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between shadow-2xs"
+  >
     <div class="flex items-center gap-1.5">
       <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
       <span>Cash Drawer Balanced</span>
     </div>
     <span class="text-emerald-800 font-extrabold">{{ drawerFloat }}</span>
   </div>
-
 </div>

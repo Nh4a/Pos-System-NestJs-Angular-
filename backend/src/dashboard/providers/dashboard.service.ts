@@ -16,5 +16,8 @@ export class DashboardService {
     return this.orderService.getOrderStatsByPeriod(query)
   }
 
+  public getPaymentMethodsTotal(query: OrderSummaryQueryDto){
+    return this.orderService.getOrderPaymentMethodTotal(query)
+  }
 }
 // getOrderSummary

@@ -15,4 +15,9 @@ export class DashboardController {
   public getRevenueChart(@Query() getOrderSummaryDto: OrderSummaryQueryDto) {
     return this.dashboardService.getRevenueChart(getOrderSummaryDto);
   }                      
+
+  @Get('order-payment-method-total')
+  public getPaymentMethodTotal(@Query() getOrderSummaryDto: OrderSummaryQueryDto) {
+    return this.dashboardService.getPaymentMethodsTotal(getOrderSummaryDto);
+  }                      
 }

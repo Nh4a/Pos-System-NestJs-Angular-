@@ -9,10 +9,12 @@ import { GetOrderSummaryProvider } from './providers/get-order-summary.provider.
 import { GetCompletedOrderByDateService } from './providers/get-completed-order-by-date.service.js';
 import { GetDateRang } from './providers/get-date-rang.js';
 import { GetOrderStatsByPeriodService } from './providers/get-order-stats-by-period.service.js';
+import { GetGroupByPaymentProvider } from './providers/get-group-by-payment.provider.js';
+import { GetOrderPaymentMethodTotals } from './providers/get-order-payment-method-totals.js';
 
 @Module({
   controllers: [OrderController],
-  providers: [OrderService, GetOrderSummaryProvider, GetDateRang, GetCompletedOrderByDateService, GetOrderStatsByPeriodService],
+  providers: [OrderService, GetOrderSummaryProvider, GetDateRang, GetCompletedOrderByDateService, GetOrderStatsByPeriodService, GetGroupByPaymentProvider, GetOrderPaymentMethodTotals],
   exports: [OrderService],
   imports: [
     forwardRef(() => OrdersItemModule),
