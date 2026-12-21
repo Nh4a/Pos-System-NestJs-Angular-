@@ -4,6 +4,7 @@ import {
   PaymentMethodChart,
   RevenueChartData,
   RevenueChartReponse,
+  TopSaleProduct,
 } from '../models/dashboard.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { RevenueChart } from '../components/revenue-chart/revenue-chart';
@@ -17,6 +18,7 @@ export class DashboardService {
   private API_URL = 'http://localhost:3000/api/dashboard/';
   public revenueChart = signal<RevenueChartReponse>({ groupBy: '', revenueList: [] });
   public paymentMethodChartData = signal<PaymentMethodChart[]>([]);
+  public topSaleProduct = signal<TopSaleProduct[]>([]);
 
   public fetchRevenue(
     period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
@@ -39,7 +41,9 @@ export class DashboardService {
   public aov = computed(() => {
     const gross = this.grossRevenue();
     if (gross?.current?.revenue && gross?.current?.orderCount)
-      return gross?.current?.revenue / gross?.current?.orderCount;
+      return (
+        Math.round((gross?.current?.revenue / gross?.current?.orderCount) * 100) / 100
+      ).toFixed(2);
 
     return 0;
   });
@@ -50,7 +54,7 @@ export class DashboardService {
   });
 
   public caculatePercenTag(x: number) {
-    return ((x / this.totalOrderBalance()) * 100).toFixed(2) ;
+    return Math.round((x / this.totalOrderBalance()) * 100);
   }
 
   public fetchRevenueChart(
@@ -92,6 +96,29 @@ export class DashboardService {
         next: (response) => {
           this.paymentMethodChartData.set(response);
           console.log('paymentMethodChartData', this.paymentMethodChartData());
+        },
+        error: (er) => {
+          console.error(er);
+        },
+      });
+  }
+  public fetchTopSaleProducts(
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
+    startDate?: string,
+    endDate?: string,
+  ) {
+    let params = new HttpParams().set('period', period);
+
+    if (startDate && endDate) {
+      params = params.set('startDate', startDate).set('endDate', endDate);
+    }
+
+    this.httpClient
+      .get<TopSaleProduct[]>(this.API_URL + 'top-sale-products', { params })
+      .subscribe({
+        next: (response) => {
+          this.topSaleProduct.set(response);
+          console.log('topSaleProduct', this.topSaleProduct());
         },
         error: (er) => {
           console.error(er);

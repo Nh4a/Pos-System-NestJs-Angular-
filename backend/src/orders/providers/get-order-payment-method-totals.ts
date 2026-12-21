@@ -1,7 +1,7 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import { GetDateRang } from './get-date-rang.js';
-import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
-import { LessThanOrEqual, MoreThanOrEqual, Or, Repository } from 'typeorm';
+import { GetDateRang } from '../../dashboard/providers/get-date-rang.js';
+import { dateRangeQuery } from '../../dashboard/dtos/order-summary-query.dto.js';
+import { Repository } from 'typeorm';
 import { Order } from '../order.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 
@@ -13,7 +13,7 @@ export class GetOrderPaymentMethodTotals {
     private readonly getDateRangProvider: GetDateRang,
   ) {}
 
-  public async getOrderPaymentMethodTotal(dto: OrderSummaryQueryDto) {
+  public async getOrderPaymentMethodTotal(dto: dateRangeQuery) {
     try {
       const { currentStart, currentEnd } =
         this.getDateRangProvider.getDateRang(dto);

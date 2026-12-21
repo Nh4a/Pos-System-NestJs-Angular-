@@ -1,6 +1,6 @@
 import { IsDateString, IsIn, IsOptional } from 'class-validator';
 
-export class OrderSummaryQueryDto {
+export class dateRangeQuery {
   @IsOptional()
   @IsIn(['today', 'week', 'month', 'year', 'custom'])
   period: string = 'today';

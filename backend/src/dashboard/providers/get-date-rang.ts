@@ -1,11 +1,11 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
+import { dateRangeQuery } from '../dtos/order-summary-query.dto.js';
 import { TIME_ZONE } from '../../common/constants/date-time.constant.js';
 import { DateTime } from 'luxon';
 
 @Injectable()
 export class GetDateRang {
-  public getDateRang(query: OrderSummaryQueryDto) {
+  public getDateRang(query: dateRangeQuery) {
     const now = DateTime.now().setZone(TIME_ZONE);
 
     let currentEnd: DateTime;

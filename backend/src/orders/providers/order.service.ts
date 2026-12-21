@@ -12,7 +12,7 @@ import { OrderItemService } from '../../orders-item/providers/order-item.service
 import { DataSource } from 'typeorm';
 import { ProductService } from '../../product/providers/product.service.js';
 import { GetOrderSummaryProvider } from './get-order-summary.provider.js';
-import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
+import { dateRangeQuery } from '../../dashboard/dtos/order-summary-query.dto.js';
 import { GetOrderStatsByPeriodService } from './get-order-stats-by-period.service.js';
 import { GetOrderPaymentMethodTotals } from './get-order-payment-method-totals.js';
 
@@ -115,15 +115,15 @@ export class OrderService {
     }
   }
 
-  public async getOrderSummary(query: OrderSummaryQueryDto) {
+  public async getOrderSummary(query: dateRangeQuery) {
     return await this.orderSummaryService.execute(query);
   }
 
-  public async getOrderStatsByPeriod(dto: OrderSummaryQueryDto) {
+  public async getOrderStatsByPeriod(dto: dateRangeQuery) {
     return await this.getOrderStatsByPeriodService.getOrderStatsByPeriod(dto);
   }
 
-  public async getOrderPaymentMethodTotal(dto: OrderSummaryQueryDto) {
+  public async getOrderPaymentMethodTotal(dto: dateRangeQuery) {
     return await this.getOrderPaymentMethodTotals.getOrderPaymentMethodTotal(
       dto,
     );

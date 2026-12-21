@@ -1,73 +1,119 @@
-<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full">
-  
-  <div>
-    <!-- Header -->
-    <div class="flex items-center justify-between mb-4">
-      <div>
-        <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Top Selling Menu Items</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Real-time product volume and velocity ranking</p>
-      </div>
-      <a routerLink="/products" class="text-xs font-bold text-[#00B074] hover:underline flex items-center gap-0.5">
-        <span>View Full Catalog</span>
-        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-      </a>
+
+<div
+  class="flex h-full flex-col rounded-sm border border-slate-200 bg-white p-5 shadow-sm"
+>
+  <!-- Header -->
+  <div class="mb-5 flex items-center justify-between">
+    <div>
+      <h2 class="text-sm font-bold tracking-tight text-slate-900">
+        Top Selling Menu Items
+      </h2>
+      <p class="mt-1 text-xs text-slate-400">
+        Best performing products
+      </p>
     </div>
 
-    <!-- Product Ranking Rows -->
-    <div class="space-y-3">
-      @for (item of items; track item.rank) {
-        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100">
-          
-          <div class="flex items-center gap-3">
-            <!-- Rank Circle Badge -->
-            <div 
-              class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs"
-              [ngClass]="item.rank === 1 ? 'bg-[#00B074] text-white shadow-2xs' : 'bg-slate-100 text-slate-600'"
-            >
-              {{ item.rank }}
-            </div>
+    <a
+      routerLink="/products"
+      class="group flex items-center gap-1 rounded-sm px-3 py-2 text-xs font-semibold text-[#00B074] transition hover:bg-emerald-50"
+    >
+      View all
+      <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+        arrow_forward
+      </span>
+    </a>
+  </div>
 
-            <!-- Product Thumbnail Image -->
-            <img 
-              [src]="item.img" 
-              [alt]="item.name" 
-              class="w-12 h-12 rounded-xl object-cover border border-slate-200/80 shadow-2xs flex-shrink-0"
-            />
-
-            <!-- Product Info -->
-            <div>
-              <h3 class="text-xs font-bold text-slate-900 leading-tight">{{ item.name }}</h3>
-              <p class="text-[11px] text-slate-400 font-medium mt-0.5">{{ item.soldText }} • <strong class="text-slate-700 font-bold">{{ item.revenueText }}</strong></p>
-            </div>
-          </div>
-
-          <!-- Stock Badge with mini progress bar -->
-          <div class="flex flex-col items-end gap-1">
-            <span 
-              class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"
-              [ngClass]="item.isLowStock 
-                ? 'bg-rose-50 text-rose-700 border border-rose-200' 
-                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'"
-            >
-              {{ item.stockLabel }}
-            </span>
-            
-            <div class="w-14 bg-slate-100 h-1.5 rounded-full overflow-hidden">
-              <div 
-                class="h-full rounded-full"
-                [style.width.%]="item.isLowStock ? 25 : 75"
-                [ngClass]="item.isLowStock ? 'bg-rose-500' : 'bg-[#00B074]'"
-              ></div>
-            </div>
-          </div>
-
+  <!-- Product List -->
+  <div class="flex flex-col gap-2">
+    @for (item of dashboardService.topSaleProduct(); track item.productId; let i = $index) {
+      <div
+        class="group flex items-center gap-3 rounded-xl border border-transparent p-3 transition-all duration-200 hover:border-slate-200 hover:bg-slate-50"
+      >
+        <!-- Ranking -->
+        <div
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-xs font-bold"
+          [ngClass]="
+            i === 0
+              ? 'bg-emerald-500 text-white'
+              : i === 1
+                ? 'bg-emerald-50 text-emerald-700'
+                : i === 2
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'bg-slate-100 text-slate-500'
+          "
+        >
+          {{ (i + 1).toString().padStart(2, '0') }}
         </div>
-      }
+
+        <!-- Product Image -->
+        <div class="relative shrink-0">
+          <img
+            [src]="item.imageUrl || 'assets/images/no-image.jpg'"
+            [alt]="item.productName"
+            class="h-11 w-11 rounded-sm border border-slate-100 object-cover"
+          />
+        </div>
+
+        <!-- Product Details -->
+        <div class="min-w-0 flex-1">
+          <h3 class="truncate text-xs font-bold text-slate-800">
+            {{ item.productName }}
+          </h3>
+
+          <div class="mt-1 flex items-center gap-1.5 text-[11px]">
+            <span class="font-medium text-slate-500">
+              {{ item.sold }} sold
+            </span>
+            <span class="text-slate-300">•</span>
+            <span class="font-semibold text-emerald-600">
+              {{ item.revenue | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Stock Information -->
+        <div class="flex shrink-0 flex-col items-end gap-1.5">
+          <span
+            class="rounded-md px-2 py-1 text-[10px] font-bold"
+            [ngClass]="
+              item.stockQty <= 5
+                ? 'bg-rose-50 text-rose-600'
+                : item.stockQty <= 15
+                  ? 'bg-amber-50 text-amber-600'
+                  : 'bg-emerald-50 text-emerald-600'
+            "
+          >
+            {{ item.stockQty }} in stock
+          </span>
+
+          <span class="text-[10px] font-medium text-slate-400">
+            Inventory
+          </span>
+        </div>
+      </div>
+    } @empty {
+      <div class="flex flex-col items-center justify-center py-12 text-center">
+        <span class="material-symbols-outlined text-3xl text-slate-300">
+          inventory_2
+        </span>
+        <p class="mt-2 text-xs font-semibold text-slate-500">
+          No selling data available
+        </p>
+        <p class="mt-1 text-[11px] text-slate-400">
+          Product sales will appear here.
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Footer -->
+  <div class="mt-auto border-t border-slate-100 pt-4">
+    <div class="flex items-center justify-center gap-2 text-[11px] text-slate-400">
+      <span class="material-symbols-outlined text-sm text-emerald-500">
+        sync
+      </span>
+      Sales data updates automatically
     </div>
   </div>
-
-  <div class="mt-4 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-    Updated automatically after each register close
-  </div>
-
 </div>

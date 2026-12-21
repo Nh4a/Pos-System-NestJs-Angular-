@@ -15,6 +15,8 @@ import { ImageUploadeService } from '../../image-uploads/providers/image-uploade
 import { CloudinaryImageData } from '../../image-uploads/interfaces/image-data.interface.js';
 import { CategoryService } from '../../categories/providers/category.service.js';
 import { Category } from '../../categories/category.entity.js';
+import { dateRangeQuery } from '../../dashboard/dtos/order-summary-query.dto.js';
+import { GetTopSaleProductProvider } from './get-top-sale-product.provider.js';
 
 @Injectable()
 export class ProductService {
@@ -32,7 +34,9 @@ export class ProductService {
      * inject category service
      */
     private readonly categoryService: CategoryService,
-  ) { }
+
+    private readonly topSaleProvider: GetTopSaleProductProvider,
+  ) {}
 
   public async createOneProduct(
     createProductDto: CreateProductDto,
@@ -62,7 +66,10 @@ export class ProductService {
         imagePublicId: imageUploaded?.imagePublicId,
         category: _category,
       });
-      return await this.productRepo.save({ ...newProduct, categoryName: _category?.categoryName });
+      return await this.productRepo.save({
+        ...newProduct,
+        categoryName: _category?.categoryName,
+      });
     } catch (error) {
       console.log(error);
       throw new ConflictException('Create product faild');
@@ -233,5 +240,9 @@ export class ProductService {
     }
 
     return manager.getRepository(Product).save(products);
+  }
+
+  public async topSaleProducts(query: dateRangeQuery) {
+    return this.topSaleProvider.getTopSaleProducts(query);
   }
 }

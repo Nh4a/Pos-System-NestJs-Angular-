@@ -2,10 +2,10 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { Order } from '../order.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
-import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
+import { dateRangeQuery } from '../../dashboard/dtos/order-summary-query.dto.js';
 import { DateTime } from 'luxon';
 import { TIME_ZONE } from '../../common/constants/date-time.constant.js';
-import { GetDateRang } from './get-date-rang.js';
+import { GetDateRang } from '../../dashboard/providers/get-date-rang.js';
 import { OrderStatsResponse } from '../dtos/responses/order-stats.dto.js';
 
 @Injectable()
@@ -17,14 +17,14 @@ export class GetOrderStatsByPeriodService {
   ) {}
 
   public async getOrderStatsByPeriod(
-    orderSummaryQueryDto: OrderSummaryQueryDto,
+    dateRangeQuery: dateRangeQuery,
   ) {
     try {
-      const period = this.getOrderStats(orderSummaryQueryDto);
+      const period = this.getOrderStats(dateRangeQuery);
       const { currentStart, currentEnd } =
-        this.getDateRangProvider.getDateRang(orderSummaryQueryDto);
+        this.getDateRangProvider.getDateRang(dateRangeQuery);
 
-      console.log(orderSummaryQueryDto);
+      console.log(dateRangeQuery);
       const result = (await this.orderRepo.query(
         `
           SELECT 
@@ -60,7 +60,7 @@ export class GetOrderStatsByPeriodService {
     }
   }
 
-  public getOrderStats(query: OrderSummaryQueryDto) {
+  public getOrderStats(query: dateRangeQuery) {
     let groupBy: 'hours' | 'day' | 'month' = 'hours';
 
     switch (query?.period ?? 'today') {

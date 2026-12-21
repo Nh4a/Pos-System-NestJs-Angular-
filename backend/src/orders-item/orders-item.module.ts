@@ -9,6 +9,10 @@ import { Order } from '../orders/order.entity.js';
 @Module({
   providers: [OrderItemService],
   exports: [OrderItemService],
-  imports: [forwardRef(()=>OrdersModule), ProductModule, TypeOrmModule.forFeature([OrderItem, Order])]
+  imports: [
+    forwardRef(() => OrdersModule),
+    forwardRef(() => ProductModule),
+    TypeOrmModule.forFeature([OrderItem, Order]),
+  ],
 })
 export class OrdersItemModule {}

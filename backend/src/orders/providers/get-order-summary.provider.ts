@@ -6,10 +6,10 @@ import {
 import { Order } from '../order.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { OrderSummaryQueryDto } from '../dtos/order-summary-query.dto.js';
+import { dateRangeQuery } from '../../dashboard/dtos/order-summary-query.dto.js';
 import { DateTime } from 'luxon';
 import { TIME_ZONE } from '../../common/constants/date-time.constant.js';
-import { GetDateRang } from './get-date-rang.js';
+import { GetDateRang } from '../../dashboard/providers/get-date-rang.js';
 
 @Injectable()
 export class GetOrderSummaryProvider {
@@ -20,7 +20,7 @@ export class GetOrderSummaryProvider {
     private readonly getDateRangProvider: GetDateRang,
   ) {}
 
-  public async execute(getOrderSummaryDto: OrderSummaryQueryDto) {
+  public async execute(getOrderSummaryDto: dateRangeQuery) {
     const { currentEnd, currentStart, previousEnd, previousStart } =
       this.getDateRangProvider.getDateRang(getOrderSummaryDto);
 

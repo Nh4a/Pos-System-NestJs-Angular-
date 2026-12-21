@@ -1,5 +1,7 @@
-<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-[532px]">
-  <p class="font-semibold pb-3">Sales by ( {{dashboardService.revenueChart().groupBy}} )</p> 
+<div
+  class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-[532px]"
+>
+  <p class="font-semibold pb-3">Sales by ( {{ dashboardService.revenueChart().groupBy }} )</p>
 
   <canvas #revenueCanvas></canvas>
 </div>
