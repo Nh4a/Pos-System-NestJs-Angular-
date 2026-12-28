@@ -39,7 +39,7 @@ export class RevenueChart implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.createChart();
 
-    this.dashboardService.fetchRevenueChart('year');
+    this.dashboardService.fetchRevenueChart();
   }
 
   createChart(): void {

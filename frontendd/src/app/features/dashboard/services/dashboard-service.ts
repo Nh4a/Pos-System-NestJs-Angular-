@@ -21,14 +21,16 @@ export class DashboardService {
   public topSaleProduct = signal<TopSaleProduct[]>([]);
 
   public fetchRevenue(
-    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
-    startDate?: string,
-    endDate?: string,
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    startDate?: Date,
+    endDate?: Date,
   ) {
     let params = new HttpParams().set('period', period);
 
     if (startDate && endDate) {
-      params = params.set('startDate', startDate).set('endDate', endDate);
+      params = params
+        .set('startDate', startDate.toLocaleString())
+        .set('endDate', endDate.toLocaleString());
     }
     this.httpClient.get<GrossRevenue>(this.API_URL + `order-summary`, { params }).subscribe({
       next: (response) => {
@@ -58,14 +60,17 @@ export class DashboardService {
   }
 
   public fetchRevenueChart(
-    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
-    startDate?: string,
-    endDate?: string,
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    startDate?: Date,
+    endDate?: Date,
   ) {
+    console.log('fetch revenue => ', period);
     let params = new HttpParams().set('period', period);
 
     if (startDate && endDate) {
-      params = params.set('startDate', startDate).set('endDate', endDate);
+      params = params
+        .set('startDate', startDate.toLocaleString())
+        .set('endDate', endDate.toLocaleString());
     }
 
     this.httpClient.get<RevenueChartReponse>(this.API_URL + 'revenue-chart', { params }).subscribe({
@@ -80,14 +85,16 @@ export class DashboardService {
     });
   }
   public fetchOrderPaymentMethods(
-    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
-    startDate?: string,
-    endDate?: string,
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    startDate?: Date,
+    endDate?: Date,
   ) {
     let params = new HttpParams().set('period', period);
 
     if (startDate && endDate) {
-      params = params.set('startDate', startDate).set('endDate', endDate);
+      params = params
+        .set('startDate', startDate.toLocaleString())
+        .set('endDate', endDate.toLocaleString());
     }
 
     this.httpClient
@@ -103,14 +110,16 @@ export class DashboardService {
       });
   }
   public fetchTopSaleProducts(
-    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'year',
-    startDate?: string,
-    endDate?: string,
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    startDate?: Date,
+    endDate?: Date,
   ) {
     let params = new HttpParams().set('period', period);
 
     if (startDate && endDate) {
-      params = params.set('startDate', startDate).set('endDate', endDate);
+      params = params
+        .set('startDate', startDate.toLocaleString())
+        .set('endDate', endDate.toLocaleString());
     }
 
     this.httpClient
@@ -124,5 +133,15 @@ export class DashboardService {
           console.error(er);
         },
       });
+  }
+  public fetchAll(
+    period: 'today' | 'week' | 'month' | 'year' | 'custom' = 'today',
+    startDate?: Date,
+    endDate?: Date,
+  ) {
+    this.fetchOrderPaymentMethods(period, startDate, endDate);
+    this.fetchRevenue(period, startDate, endDate);
+    this.fetchRevenueChart(period, startDate, endDate);
+    this.fetchTopSaleProducts(period, startDate, endDate);
   }
 }

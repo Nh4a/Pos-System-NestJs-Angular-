@@ -1,4 +1,3 @@
-{{dateRangeFilter()}}
 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
   <div>
     <div class="flex items-center gap-2.5 flex-wrap">
@@ -23,16 +22,26 @@
         <input class="-z-100 sr-only" [(ngModel)]="dateStart" type="date" #dateFrom />
         <span class="pr-2 border-r-2 border-gray-400">From</span>
 
-        <span class="px-2 whitespace-nowrap">{{ dateStart }}</span>
+        <span class="px-2 whitespace-nowrap">{{ dateStart.toString() | dateFormat }}</span>
       </div>
 
       <!-- To date -->
       <div
+        (click)="openDateToInput()"
         class="flex items-center bg-white border border-slate-200 rounded px-2.5 py-2.5 shadow-xs text-xs font-bold text-slate-700 hover:cursor-pointer"
       >
+        <input type="date" #dateTo [(ngModel)]="dateEnd" class="-z-100 sr-only" />
         <span class="pr-2 border-r-2 border-gray-400 text-black">To</span>
 
-        <span class="px-2 whitespace-nowrap">{{ currentDateLabel }}</span>
+        <span class="px-2 whitespace-nowrap">{{ dateEnd.toString() | dateFormat }}</span>
+      </div>
+      <!-- apply date rang filter -->
+      <div
+        (click)="applyCustomsDateRang()"
+        title="Apply date rang filter"
+        class="flex items-center bg-white border border-slate-200 rounded px-2.5 py-2.5 shadow-xs text-xs font-bold text-slate-700 hover:cursor-pointer"
+      >
+        <span class="px-2 whitespace-nowrap">Apply</span>
       </div>
 
       <!-- Timeframe Filters -->
@@ -52,25 +61,14 @@
         </button>
         <button
           type="button"
-          (click)="onSetTimeframe('yesterday')"
+          (click)="onSetTimeframe('week')"
           [class]="
-            activeTimeframe() === 'yesterday'
+            activeTimeframe() === 'week'
               ? 'px-3 py-1.5 rounded bg-[#00B074] text-white font-bold shadow-xs transition'
               : 'px-3 py-1.5 rounded text-slate-600 hover:text-slate-900 transition'
           "
         >
-          Yesterday
-        </button>
-        <button
-          type="button"
-          (click)="onSetTimeframe('7days')"
-          [class]="
-            activeTimeframe() === '7days'
-              ? 'px-3 py-1.5 rounded bg-[#00B074] text-white font-bold shadow-xs transition'
-              : 'px-3 py-1.5 rounded text-slate-600 hover:text-slate-900 transition'
-          "
-        >
-          Last 7 Days
+          Week
         </button>
         <button
           type="button"
@@ -81,13 +79,24 @@
               : 'px-3 py-1.5 rounded text-slate-600 hover:text-slate-900 transition'
           "
         >
-          This Month
+          Month
         </button>
         <button
           type="button"
-          (click)="onSetTimeframe('month')"
+          (click)="onSetTimeframe('year')"
           [class]="
-            activeTimeframe() === 'month'
+            activeTimeframe() === 'year'
+              ? 'px-3 py-1.5 rounded bg-[#00B074] text-white font-bold shadow-xs transition'
+              : 'px-3 py-1.5 rounded text-slate-600 hover:text-slate-900 transition'
+          "
+        >
+          This Year
+        </button>
+        <button
+          type="button"
+          (click)="onSetTimeframe('custom')"
+          [class]="
+            activeTimeframe() === 'custom'
               ? 'px-3 py-1.5 rounded bg-[#00B074] text-white font-bold shadow-xs transition'
               : 'px-3 py-1.5 rounded text-slate-600 hover:text-slate-900 transition'
           "

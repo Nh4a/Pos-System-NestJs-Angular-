@@ -9,6 +9,7 @@ import { GenerateTokenProvider } from './generate-token.provider.js';
 import { UserService } from '../../users/providers/user.service.js';
 import { HashingProvider } from './hashing.provider.js';
 import { inject } from 'vitest';
+import { User } from '../../users/user.entity.js';
 
 @Injectable()
 export class AuthService {
@@ -35,7 +36,12 @@ export class AuthService {
       }
 
       const token = await this.generateTokenProvider.generateToken(user);
-      return { token };
+      return {
+        token,
+        user: {
+          userName: user.userName,
+        },
+      };
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         throw new UnauthorizedException('Invalid credentials');
@@ -43,5 +49,23 @@ export class AuthService {
 
       throw new InternalServerErrorException('InternalServerErrorException');
     }
+  }
+
+  public async getMe(email: string) {
+    let user: User | null;
+    try {
+      user = await this.userService.findUserByEmail(email);
+    } catch (error) {
+      throw new InternalServerErrorException('Can not fetch profile now');
+      console.log('get me error -> ', error);
+    }
+
+    if (user) {
+      return {
+        userName: user.userName,
+      };
+    }
+    console.log('user -> ', user);
+    throw new UnauthorizedException('Invalid token please login again');
   }
 }

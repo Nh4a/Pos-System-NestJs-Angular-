@@ -8,18 +8,13 @@
         <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400"
           >TODAY'S GROSS REVENUE</span
         >
-        <span
-          class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100"
-        >
-          <span class="material-symbols-outlined text-[13px]">arrow_upward</span>
-          {{ dashboardService.grossRevenue()?.comparison?.trend }}
-        </span>
+        
       </div>
       <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
         ${{ dashboardService.grossRevenue()?.current?.revenue }}
       </h3>
       <p class="text-xs text-slate-400 font-medium mt-1">
-        {{ dashboardService.grossRevenue()?.previous?.revenue }}
+        Previous Revenue ${{ dashboardService.grossRevenue()?.previous?.revenue }}
       </p>
     </div>
     <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
@@ -36,30 +31,13 @@
         <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400"
           >COMPLETED ORDERS</span
         >
-        <span
-          class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100"
-        >
-          <span class="material-symbols-outlined text-[13px]">trending_up</span>
-          {{
-            dashboardService.grossRevenue()?.previous?.orderCount == 0
-              ? 'New Order'
-              : dashboardService.grossRevenue()?.comparison?.percentage
-          }}
-        </span>
       </div>
       <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
         {{ dashboardService.grossRevenue()?.current?.orderCount }}
         <span class="text-xl font-bold text-slate-500">orders</span>
       </h3>
-      <p class="text-xs text-slate-400 font-medium mt-1">
-        Yesterday orders:
-        <strong class="text-slate-700 font-bold">{{
-          dashboardService.grossRevenue()?.previous?.orderCount
-        }}</strong>
-      </p>
     </div>
     <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
-      <span class="material-symbols-outlined text-8xl">receipt_long</span>
     </div>
   </div>
 
@@ -72,16 +50,10 @@
         <span class="text-[11px] font-bold tracking-wider uppercase text-slate-400"
           >AVG ORDER VALUE (AOV)</span
         >
-        <span
-          class="inline-flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100"
-        >
-          <span class="material-symbols-outlined text-[13px]">arrow_upward</span> {{ aovDelta }}
-        </span>
       </div>
       <h3 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
         ${{ dashboardService.aov() }}
       </h3>
-      <p class="text-xs text-slate-400 font-medium mt-1">Target benchmark: {{ aovBenchmark }}</p>
     </div>
     <div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
       <span class="material-symbols-outlined text-8xl">shopping_bag</span>

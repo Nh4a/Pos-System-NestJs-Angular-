@@ -35,11 +35,7 @@ export class UserService {
       if (existUser) {
         throw new ConflictException('Gmail already exists');
       }
-
-      const createUser = {};
-
       const password = await this.hashingProvider.hashPassword(dto.password);
-
       const newUser = this.userRepo.create({ ...dto, password });
 
       return this.userRepo.save(newUser);

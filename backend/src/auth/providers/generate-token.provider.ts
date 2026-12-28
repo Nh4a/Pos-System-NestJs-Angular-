@@ -12,7 +12,7 @@ export class GenerateTokenProvider {
     private jwtConfIg: ConfigType<typeof jwtConfig>,
   ) {}
 
-  public async signToken<T>(id: number, jwtTtl: number, payload?: T) {
+  public async signToken<T>(id: number, jwtTtl: number, payload?:T ) {
     return await this.jwtService.signAsync(
       { id, ...payload },
       { secret: this.jwtConfIg.secret, expiresIn: this.jwtConfIg.ttl },
@@ -20,7 +20,12 @@ export class GenerateTokenProvider {
   }
 
   public async generateToken(user: User) {
-    const accessToken = await this.signToken(user.id, this.jwtConfIg.ttl);
+    const email = user.gmail
+    const accessToken = await this.signToken(
+      user.id,
+      this.jwtConfIg.ttl,
+      {email}
+    );
     return accessToken;
   }
 }

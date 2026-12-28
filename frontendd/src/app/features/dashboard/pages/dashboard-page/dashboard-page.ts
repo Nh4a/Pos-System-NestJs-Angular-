@@ -197,15 +197,6 @@ export class DashboardPage implements OnInit {
 
   /* ---------------- Interactive Controls ---------------- */
 
-  public onTimeframeChange(tf: TimeframeOption): void {
-    this.activeTimeframe.set(tf);
-    if (tf === 'today') {
-      this.currentDateIndex.set(0);
-    } else if (tf === 'yesterday') {
-      this.currentDateIndex.set(1);
-    }
-  }
-
   public onStepDate(offset: number): void {
     const nextIdx = this.currentDateIndex() + offset;
     if (nextIdx >= 0 && nextIdx < this.dateList.length) {

@@ -1,4 +1,4 @@
-export type TimeframeOption = 'today' | 'yesterday' | '7days' | 'month';
+export type TimeframeOption = 'today' | 'week' | 'month' | 'year' | 'custom';
 
 export interface HourlyBarItem {
   hour: string;

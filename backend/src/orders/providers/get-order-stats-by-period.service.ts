@@ -33,7 +33,7 @@ export class GetOrderStatsByPeriodService {
               DATE_TRUNC($1, "createdAt"),
               CASE $1
                 WHEN 'hours' THEN 'HH24'
-                WHEN 'day' THEN 'Dy'
+                WHEN 'day' THEN 'DD'
                 WHEN 'month' THEN 'Mon'
               END
             ) AS label
@@ -45,6 +45,7 @@ export class GetOrderStatsByPeriodService {
         [period, currentStart, currentEnd],
       )) as OrderStatsResponse[];
 
+      console.log('revenue : ', result)
       return {
         groupBy: period,
         revenueList: result.map((item) => {

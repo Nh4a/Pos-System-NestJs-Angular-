@@ -1,0 +1,419 @@
+<div
+  class="h-screen w-screen flex flex-col overflow-hidden bg-[#F4F7F6] text-slate-800 font-sans antialiased select-none"
+>
+  <!-- BEGIN: TopBar -->
+  <header
+    class="bg-[#002B24] text-white h-16 flex items-center justify-between px-4 sm:px-6 z-20 flex-shrink-0 border-b border-[#003d33]"
+    data-purpose="top-navigation-bar"
+  >
+    <!-- Left: Hamburger & Welcome -->
+    <div class="flex items-center space-x-4 sm:space-x-6">
+      <button
+        (click)="toggleMobileMenu()"
+        type="button"
+        aria-label="Toggle navigation"
+        class="text-white/80 hover:text-white p-1 rounded-lg focus:outline-none lg:hidden hover:bg-[#00382E] transition"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <div>
+        <div class="text-sm sm:text-base font-bold text-white leading-tight">Welcome back!</div>
+        <div class="text-[11px] text-emerald-300/80 font-medium leading-tight">
+          Downtown Store #104
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Live Date & Time Capsule -->
+    <div
+      class="hidden md:flex items-center bg-[#01382E] px-4 py-1.5 rounded-lg border border-[#024a3e] text-xs font-medium tracking-wide text-white/90 shadow-inner"
+    >
+      <span>{{ currentDateStr() }}</span>
+      <span class="mx-2 text-white/40">•</span>
+      <span class="font-bold text-emerald-400 font-mono">{{ currentTimeStr() }}</span>
+    </div>
+
+    <!-- Right: Notifications & User Profile -->
+    <div class="flex items-center space-x-3 sm:space-x-5">
+      <!-- Notification Icon with Badge -->
+      <div
+        class="relative cursor-pointer p-1.5 rounded-lg hover:bg-[#00382E] transition text-white/80 hover:text-white"
+        title="Notifications"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        <span
+          class="absolute top-1 right-1 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-[#002B24]"
+        ></span>
+      </div>
+
+      <!-- User Profile Widget -->
+      <div class="flex items-center space-x-3 pl-3 border-l border-[#004237] cursor-pointer group">
+        <div
+          class="w-9 h-9 rounded-full bg-amber-400 flex items-center justify-center font-bold text-amber-900 border-2 border-amber-300 shadow-sm group-hover:scale-105 transition"
+        >
+          <span class="text-sm">{{ authService.userProfile().slice(0,2) }}</span>
+        </div>
+        <div class="text-left hidden sm:block">
+          <div
+            class="text-xs font-bold leading-tight text-white group-hover:text-emerald-300 transition"
+          >
+            {{ authService.userProfile() }}
+          </div>
+          <!-- <div class="text-[11px] text-white/60 leading-tight">Store Manager</div> -->
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: TopBar -->
+
+  <!-- BEGIN: MainLayoutWrapper -->
+  <div class="flex-1 flex overflow-hidden relative">
+    <!-- BEGIN: LeftSidebar (Desktop) -->
+    <aside
+      class="hidden lg:flex w-64 bg-[#002B24] flex-col justify-between p-4 flex-shrink-0 border-r border-[#003d33]"
+      data-purpose="left-navigation-sidebar"
+    >
+      <!-- Top Section: Logo & Nav items -->
+      <div class="space-y-6">
+        <!-- Logo -->
+        <a routerLink="dashboard/pos" class="flex items-center space-x-3 px-3 pt-1 group">
+          <span class="text-2xl font-extrabold tracking-tight text-white"
+            >Pu<span class="text-[#00B074]">Nha</span></span
+          >
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1.5" data-purpose="sidebar-menu">
+          <!-- Dashboard (Preview/Info) -->
+          <a
+            routerLinkActive="bg-[#00B074] text-white shadow-md shadow-emerald-900/40 font-semibold"
+            routerLink="dashboard"
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium"
+          >
+            <svg
+              class="w-5 h-5 opacity-80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- Sales (Active Tab) -->
+          <a
+            routerLink="dashboard/pos"
+            routerLinkActive="bg-[#00B074] text-white shadow-md shadow-emerald-900/40 font-semibold"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="flex items-center justify-between px-4 py-3 rounded-2xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium"
+          >
+            <div class="flex items-center space-x-3.5">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <span>Sales</span>
+            </div>
+            @if (posService.cartItemCount() > 0) {
+              <span class="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">
+                {{ posService.cartItemCount() }}
+              </span>
+            }
+          </a>
+
+          <!-- Products -->
+          <a
+            routerLink="dashboard/products"
+            routerLinkActive="bg-[#00B074] text-white shadow-md shadow-emerald-900/40 font-semibold"
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium"
+          >
+            <svg
+              class="w-5 h-5 opacity-80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>Products</span>
+          </a>
+
+          <!-- Categories -->
+          <a
+            routerLink="dashboard/categories"
+            routerLinkActive="bg-[#00B074] text-white shadow-md shadow-emerald-900/40 font-semibold"
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1.4em"
+              height="1.4em"
+              viewBox="0 0 24 24"
+            >
+              <path d="M0 0h24v24H0z" fill="none" />
+              <path
+                fill="currentColor"
+                d="M10 3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1M9 9H5V5h4zm11-6h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1m-1 6h-4V5h4zm-9 4H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1m-1 6H5v-4h4zm8-6c-2.206 0-4 1.794-4 4s1.794 4 4 4s4-1.794 4-4s-1.794-4-4-4m0 6c-1.103 0-2-.897-2-2s.897-2 2-2s2 .897 2 2s-.897 2-2 2"
+              />
+            </svg>
+
+            <span>Categories</span>
+          </a>
+
+          <!-- Customers -->
+          <a
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5 opacity-80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>Customers</span>
+          </a>
+
+          <!-- Reports -->
+          <a
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5 opacity-80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>Reports</span>
+          </a>
+
+          <!-- Settings -->
+          <a
+            class="flex items-center space-x-3.5 px-4 py-3 rounded-xl text-white/70 hover:bg-[#00382E] hover:text-white transition-all text-sm font-medium cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5 opacity-80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Support Help Card at Bottom -->
+      <div
+        class="bg-[#00382E] p-4 rounded-2xl border border-[#004b3e] text-center"
+        data-purpose="support-card"
+      >
+        <h4 class="text-sm font-bold text-white mb-1">Need help?</h4>
+        <p class="text-xs text-white/60 mb-3.5 leading-relaxed">
+          Contact our support team for assistance
+        </p>
+        <button
+          type="button"
+          class="w-full bg-[#00B074] hover:bg-[#009e67] text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition duration-150 shadow-sm"
+        >
+          Contact Support
+        </button>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar (Desktop) -->
+
+    <!-- Mobile Drawer Sidebar (When hamburger clicked) -->
+    @if (isMobileMenuOpen()) {
+      <div class="fixed inset-0 z-50 flex lg:hidden">
+        <!-- Backdrop -->
+        <div
+          (click)="closeMobileMenu()"
+          class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        ></div>
+
+        <!-- Sidebar Content -->
+        <aside
+          class="relative w-72 max-w-[85%] bg-[#002B24] flex flex-col justify-between p-4 z-10 border-r border-[#003d33] shadow-2xl"
+        >
+          <div class="space-y-6">
+            <!-- Header with Close -->
+            <div class="flex items-center justify-between px-2 pt-1">
+              <a routerLink="/pos" (click)="closeMobileMenu()" class="flex items-center space-x-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-[#00B074] flex items-center justify-center shadow-lg"
+                >
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-white"
+                  >Supa<span class="text-[#00B074]">POS</span></span
+                >
+              </a>
+              <button
+                (click)="closeMobileMenu()"
+                type="button"
+                class="text-white/60 hover:text-white p-1"
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Mobile Nav -->
+            <nav class="space-y-2">
+              <a
+                routerLink="/pos"
+                (click)="closeMobileMenu()"
+                routerLinkActive="bg-[#00B074] text-white font-semibold"
+                class="flex items-center justify-between px-4 py-3 rounded-xl text-white/80 hover:bg-[#00382E] transition text-sm font-medium"
+              >
+                <div class="flex items-center space-x-3">
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                  <span>Sales Transaction</span>
+                </div>
+                @if (posService.cartItemCount() > 0) {
+                  <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold text-white">
+                    {{ posService.cartItemCount() }}
+                  </span>
+                }
+              </a>
+
+              <a
+                routerLink="/products"
+                (click)="closeMobileMenu()"
+                routerLinkActive="bg-[#00B074] text-white font-semibold"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-white/80 hover:bg-[#00382E] transition text-sm font-medium"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <span>Products Management</span>
+              </a>
+
+              <a
+                routerLink="/categories"
+                (click)="closeMobileMenu()"
+                routerLinkActive="bg-[#00B074] text-white font-semibold"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-white/80 hover:bg-[#00382E] transition text-sm font-medium"
+              >
+                <span class="material-symbols-outlined text-[20px]">category</span>
+                <span>Category Management</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="bg-[#00382E] p-4 rounded-2xl border border-[#004b3e] text-center">
+            <h4 class="text-sm font-bold text-white mb-1">Need help?</h4>
+            <p class="text-xs text-white/60 mb-3">Contact support for instant assistance</p>
+            <button class="w-full bg-[#00B074] text-white text-xs font-semibold py-2.5 rounded-xl">
+              Support
+            </button>
+          </div>
+        </aside>
+      </div>
+    }
+
+    <!-- Main Dynamic Page Content -->
+    <div class="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden relative">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  <!-- END: MainLayoutWrapper -->
+</div>

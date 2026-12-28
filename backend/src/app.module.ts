@@ -16,6 +16,7 @@ import cloudinaryConfig from './config/cloudinary.config.js';
 
 @Module({
   imports: [
+    AuthModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
@@ -31,8 +32,6 @@ import cloudinaryConfig from './config/cloudinary.config.js';
         username: configService.get('database.userName'),
         password: configService.get<string>('database.password'),
         database: configService.get('database.databaseName'),
-        // entities: ['src/**/*.entity.ts'],
-        // migrations: ['src/migrations/*.ts'],
 
         autoLoadEntities: true,
         synchronize: false,
@@ -42,7 +41,6 @@ import cloudinaryConfig from './config/cloudinary.config.js';
     }),
     ProductModule,
     CategoriesModule,
-    AuthModule,
     UsersModule,
     OrdersModule,
     OrdersItemModule,

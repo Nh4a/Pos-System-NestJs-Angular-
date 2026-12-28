@@ -1,8 +1,10 @@
 import {
   Component,
   computed,
+  effect,
   ElementRef,
   EventEmitter,
+  inject,
   Input,
   Output,
   signal,
@@ -13,72 +15,57 @@ import { RouterLink } from '@angular/router';
 import { TimeframeOption } from '../../models/dashboard.model';
 import { FormsModule } from '@angular/forms';
 import { DateTime } from 'luxon';
-
+import { DashboardService } from '../../services/dashboard-service';
+import { DateFormatPipe } from '../../../../pipes/date-format-pipe';
+import { AuthService } from '../../../auth/auth-service';
 @Component({
   selector: 'app-dashboard-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, DateFormatPipe],
   templateUrl: './dashboard-header.html',
   host: {
     class: 'block w-full',
   },
 })
 export class DashboardHeader {
+  public authService = inject(AuthService)
+  private dashboardService = inject(DashboardService);
   @ViewChild('dateFrom')
   private dateFromInput?: ElementRef<HTMLInputElement>;
-  public dateStart?: string = DateTime.fromJSDate(new Date(), {
-    zone: 'Asia/Phnom_Penh',
-  }).toFormat('dd-mm-yyyy');
-  public dateEnd?: Date;
+  @ViewChild('dateTo')
+  private dateToInput?: ElementRef<HTMLInputElement>;
+  public dateStart: Date = new Date();
+  public dateEnd: Date = new Date();
 
+  public applyCustomsDateRang() {
+    if (this.dateEnd < this.dateStart) {
+      return alert('Date end must after start date');
+    } else {
+      this.dashboardService.fetchAll(this.activeTimeframe(), this.dateStart, this.dateEnd);
+    }
+  }
   public openDateFromInput() {
     console.log(this.dateFromInput);
     if (!this.dateFromInput) return;
 
     this.dateFromInput.nativeElement.showPicker();
   }
+  public openDateToInput() {
+    console.log(this.dateToInput);
+    if (!this.dateToInput) return;
 
-  dateRangeFilter = computed(() => {
-    const now = DateTime.now().setZone('Asia/Phnom_Penh');
+    this.dateToInput.nativeElement.showPicker();
+  }
 
-    let start: DateTime;
-    let end: DateTime;
-
-    switch (this.activeTimeframe()) {
-      case 'today': {
-        start = now.startOf('day');
-        end = now.endOf('day');
-        break;
+  constructor() {
+    effect(() => {
+      if (this.activeTimeframe() === 'custom') {
+        this.dateFromInput?.nativeElement.showPicker();
+      } else {
+        this.dashboardService.fetchAll(this.activeTimeframe());
       }
-
-      case 'yesterday': {
-        start = now.minus({ day: 1 }).startOf('day');
-        end = now.minus({ day: 1 }).endOf('day');
-        break;
-      }
-
-      case 'month': {
-        start = now.startOf('month');
-        end = now.endOf('month');
-        break;
-      }
-
-      default: {
-        start = now.startOf('day');
-        end = now.endOf('day');
-      }
-    }
-
-    console.log({
-      start: start.toISO(),
-      end: end.toISO(),
     });
-
-    return {
-      start: start.toISO(),
-      end: end.toISO(),
-    };
-  });
+  }
 
   @Input()
   public currentDateLabel: string = 'Wed, July 2, 2025';

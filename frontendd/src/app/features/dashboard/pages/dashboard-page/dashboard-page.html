@@ -8,9 +8,7 @@
     <app-dashboard-header
       class="block w-full"
       [currentDateLabel]="currentDateLabel()"
-      [activeTimeframe]="activeTimeframe()"
       [canStepNext]="currentDateIndex() > 0"
-      (timeframeChange)="onTimeframeChange($event)"
       (stepDate)="onStepDate($event)"
       (openRegister)="
         showToast('Cash Register #1 is active and drawer is balanced with $250.00 float.')
