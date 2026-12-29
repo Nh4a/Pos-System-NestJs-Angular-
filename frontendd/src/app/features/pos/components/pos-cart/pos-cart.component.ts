@@ -13,11 +13,6 @@ import { PaymentMethod } from '../../models/pos.model';
 export class PosCartComponent {
   public posService = inject(PosService);
 
-  public onCustomerChange(event: Event): void {
-    const val = (event.target as HTMLSelectElement).value;
-    this.posService.selectedCustomer.set(val);
-  }
-
   public onPaymentMethodChange(event: Event): void {
     const val = (event.target as HTMLSelectElement).value as PaymentMethod;
     this.posService.selectedPaymentMethod.set(val);
@@ -25,15 +20,5 @@ export class PosCartComponent {
 
   public onMakeOrder(): void {
     this.posService.openCheckout();
-  }
-
-  public onTaxRateChange(event: Event): void {
-    const val = Number((event.target as HTMLSelectElement).value);
-    this.posService.taxRate.set(val);
-  }
-
-  public onDiscountRateChange(event: Event): void {
-    const val = Number((event.target as HTMLSelectElement).value);
-    this.posService.discountRate.set(val);
   }
 }

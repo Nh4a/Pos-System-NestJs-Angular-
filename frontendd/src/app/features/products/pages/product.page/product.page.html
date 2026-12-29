@@ -20,28 +20,12 @@
       <!-- Right Header Actions -->
       <div class="flex items-center gap-2.5 self-start xl:self-auto flex-wrap">
         <a
-          routerLink="/pos"
+          routerLink="/dashboard/pos"
           class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#002B24] hover:bg-[#00382E] text-white font-bold text-xs shadow-md shadow-emerald-950/20 transition active:scale-95 cursor-pointer"
         >
           <span class="material-symbols-outlined text-base text-emerald-400">point_of_sale</span>
           <span>Open POS Terminal</span>
         </a>
-
-        <button
-          type="button"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-700 font-semibold text-xs border border-slate-200/80 shadow-2xs hover:bg-slate-50 transition active:scale-95 cursor-pointer"
-        >
-          <span class="material-symbols-outlined text-base text-slate-500">checklist</span>
-          <span>Bulk Actions</span>
-        </button>
-
-        <button
-          type="button"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-700 font-semibold text-xs border border-slate-200/80 shadow-2xs hover:bg-slate-50 transition active:scale-95 cursor-pointer"
-        >
-          <span class="material-symbols-outlined text-base text-slate-500">swap_vert</span>
-          <span>Import / Export</span>
-        </button>
 
         <button
           (click)="openCreate()"
@@ -286,12 +270,9 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50/80 text-[11px] uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200/80">
-                <th class="py-3 px-4 w-10 text-center">
-                  <input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox" />
-                </th>
                 <th class="py-3 px-4">Product Details</th>
                 <th class="py-3 px-4">Category</th>
-                <th class="py-3 px-4">Price / Cost</th>
+                <th class="py-3 px-4">Unit Price</th>
                 <th class="py-3 px-4">Stock Level</th>
                 <th class="py-3 px-4 text-center">Status</th>
                 <th class="py-3 px-4 text-right">Actions</th>
@@ -300,11 +281,7 @@
             <tbody class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
               @for (item of filteredProducts(); let index = $index; track item.id || index) {
                 <tr class="hover:bg-slate-50/70 transition group">
-                  <td class="py-3.5 px-4 text-center">
-                    <input class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox" />
-                  </td>
-
-                  <!-- Product details: Image + Title + SKU -->
+                  <!-- Product details: Image + Title -->
                   <td class="py-3.5 px-4">
                     <div class="flex items-center gap-3">
                       <img
@@ -317,8 +294,6 @@
                           {{ item.productName }}
                         </div>
                         <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
-                          <span>SKU: #SP-{{ 1000 + item.id }}</span>
-                          <span>•</span>
                           <span class="font-mono text-slate-500">ID: {{ item.id }}</span>
                         </div>
                       </div>
@@ -331,16 +306,13 @@
                       class="px-2.5 py-1 rounded-md text-[11px] font-semibold"
                      
                     >
-                      {{item.categoryName ?? 'unknow'}}
+                      {{item.categoryName ?? 'Unknown'}}
                     </span>
                   </td>
 
-                  <!-- Price / Cost -->
+                  <!-- Unit Price -->
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900">${{ item.unitPrice | number: '1.2-2' }}</div>
-                    <div class="text-[11px] text-slate-400 font-medium">
-                      Est. Cost: ${{ (item.unitPrice * 0.45) | number: '1.2-2' }}
-                    </div>
                   </td>
 
                   <!-- Stock Level with bar -->
@@ -411,7 +383,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="7" class="py-14 text-center">
+                  <td colspan="6" class="py-14 text-center">
                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-3 text-slate-400">
                       <span class="material-symbols-outlined text-2xl">search_off</span>
                     </div>

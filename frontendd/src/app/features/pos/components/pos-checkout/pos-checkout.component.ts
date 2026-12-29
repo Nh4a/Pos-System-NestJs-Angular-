@@ -52,6 +52,7 @@ export class PosCheckoutComponent {
   });
 
   constructor() {
+    this.selectedMethod.set(this.posService.selectedPaymentMethod());
     // Default cash tendered to exact total
     this.cashTendered.set(this.posService.total());
   }

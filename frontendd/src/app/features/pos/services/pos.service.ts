@@ -3,15 +3,11 @@ import { Product } from '../../../models/product/product';
 import { ProductService } from '../../products/service/product.service';
 import {
   CartItem,
-  HeldOrder,
   PaymentMethod,
   POSOrder,
   ProductSortOption,
   ProductStockFilter,
 } from '../models/pos.model';
-
-const LOCAL_STORAGE_ORDERS_KEY = 'quickpos_order_history_v1';
-const LOCAL_STORAGE_HELD_KEY = 'quickpos_held_orders_v1';
 
 @Injectable({
   providedIn: 'root',
@@ -28,35 +24,25 @@ export class PosService {
 
   // Search & Filter state
   public searchQuery = signal<string>('');
-  public selectedCategory = signal<string>('all'); // 'all', 'foods', 'beverages', 'others'
+  public selectedCategory = signal<string>('all');
   public stockFilter = signal<ProductStockFilter>('all');
   public sortBy = signal<ProductSortOption>('name');
 
-  // Customer & Payment Selection (SupaPOS Order Detail)
-  public selectedCustomer = signal<string>('Walk-in Customer');
+  // Payment Selection
   public selectedPaymentMethod = signal<PaymentMethod>('cash');
 
-  // Pricing configuration (8.25% default tax matching SupaPOS design)
-  public taxRate = signal<number>(8.25);
-  public discountRate = signal<number>(0); // 0, 5, 10, 15 (%)
-
-  // Orders state
-  public heldOrders = signal<HeldOrder[]>([]);
-  public orderHistory = signal<POSOrder[]>([]);
+  // Active receipt state
   public activeReceipt = signal<POSOrder | null>(null);
 
   // Modal UI state
   public isCheckoutModalOpen = signal<boolean>(false);
   public isReceiptModalOpen = signal<boolean>(false);
-  public isHeldOrdersModalOpen = signal<boolean>(false);
-  public isHistoryModalOpen = signal<boolean>(false);
 
   // Toast feedback
   public toast = signal<{ message: string; type: 'success' | 'warning' | 'info' } | null>(null);
   private toastTimer: any = null;
 
   constructor() {
-    this.loadFromStorage();
     // Fetch products from existing API on service start
     this.productService.fetchProducts();
   }
@@ -75,27 +61,15 @@ export class PosService {
     return this.cart().reduce((sum, item) => sum + item.quantity, 0);
   });
 
-  // Subtotal before tax and discount
+  // Subtotal
   public subtotal = computed(() => {
     return this.cart().reduce((sum, item) => sum + item.subtotal, 0);
   });
 
-  // Calculated tax amount
-  public taxAmount = computed(() => {
-    return (this.subtotal() * this.taxRate()) / 100;
-  });
-
-  // Calculated discount amount
-  public discountAmount = computed(() => {
-    return (this.subtotal() * this.discountRate()) / 100;
-  });
-
-  // Final total payable
+  // Final total payable (matches backend: sum of unitPrice * quantity)
   public total = computed(() => {
-    const totalCalc = this.subtotal() + this.taxAmount() - this.discountAmount();
-    return Math.max(0, Math.round(totalCalc * 100) / 100);
+    return Math.max(0, Math.round(this.subtotal() * 100) / 100);
   });
-
 
   // Filtered and sorted product catalog
   public filteredProducts = computed(() => {
@@ -105,9 +79,7 @@ export class PosService {
 
     // 1. Category filter
     if (category !== 'all') {
-      prods = prods.filter((p) =>
-        p.categoryName?.toLocaleLowerCase() === category
-      );
+      prods = prods.filter((p) => p.categoryName?.toLocaleLowerCase() === category);
     }
 
     // 2. Text filter
@@ -267,48 +239,6 @@ export class PosService {
     this.showToast('Order cart cleared.', 'info');
   }
 
-  /* ---------------- Held Orders ---------------- */
-
-  public holdCurrentOrder(label?: string): boolean {
-    if (this.cart().length === 0) {
-      this.showToast('Cart is empty. Nothing to put on hold.', 'warning');
-      return false;
-    }
-
-    const customLabel = label?.trim() || `Order #${this.heldOrders().length + 1}`;
-    const newHeld: HeldOrder = {
-      id: `HELD-${Date.now()}`,
-      label: customLabel,
-      items: [...this.cart()],
-      total: this.total(),
-      createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    this.heldOrders.update((list) => [newHeld, ...list]);
-    this.cart.set([]);
-    this.saveToStorage();
-    this.showToast(`Order "${newHeld.label}" put on hold.`, 'info');
-    return true;
-  }
-
-  public recallHeldOrder(heldId: string): void {
-    const held = this.heldOrders().find((h) => h.id === heldId);
-    if (!held) return;
-
-    // Replace current cart with held order
-    this.cart.set([...held.items]);
-    this.heldOrders.update((list) => list.filter((h) => h.id !== heldId));
-    this.saveToStorage();
-    this.isHeldOrdersModalOpen.set(false);
-    this.showToast(`Restored "${held.label}" into active order.`, 'success');
-  }
-
-  public deleteHeldOrder(heldId: string): void {
-    this.heldOrders.update((list) => list.filter((h) => h.id !== heldId));
-    this.saveToStorage();
-    this.showToast('Held order deleted.', 'info');
-  }
-
   /* ---------------- Checkout & Sale Processing ---------------- */
 
   public openCheckout(): void {
@@ -323,11 +253,7 @@ export class PosService {
     this.isCheckoutModalOpen.set(false);
   }
 
-  public completeSale(
-    paymentMethod: PaymentMethod,
-    amountReceived?: number,
-    customerName?: string
-  ): POSOrder | null {
+  public completeSale(paymentMethod: PaymentMethod, amountReceived?: number): POSOrder | null {
     if (this.cart().length === 0) return null;
 
     const totalDue = this.total();
@@ -348,59 +274,22 @@ export class PosService {
       items: [...this.cart()],
       itemCount: this.cartItemCount(),
       subtotal: this.subtotal(),
-      tax: this.taxAmount(),
-      taxRate: this.taxRate(),
-      discount: this.discountAmount(),
-      discountRate: this.discountRate(),
       total: totalDue,
       paymentMethod,
       amountReceived: finalReceived,
       change: Math.round(change * 100) / 100,
       createdAt: now.toISOString(),
-      cashierName: 'James Davidson',
-      customerName: customerName || this.selectedCustomer(),
     };
 
-    // 1. Deduct stock using the old API data service
-    const soldItems = order.items.map((i) => ({
-      productId: i.product.id,
-      quantity: i.quantity,
-    }));
-    // this.productService.deductStock(soldItems);
-
-    // 2. Save order to history
-    this.orderHistory.update((list) => [order, ...list]);
-    this.saveToStorage();
-
-    // 3. Clear cart and open receipt preview
+    // Clear cart, refresh products stock from backend, and open receipt preview
     this.activeReceipt.set(order);
     this.cart.set([]);
     this.isCheckoutModalOpen.set(false);
     this.isReceiptModalOpen.set(true);
+    this.productService.fetchProducts();
 
     this.showToast('Sale completed successfully! Receipt ready.', 'success');
     return order;
-  }
-
-  public makeOrderDirect(): boolean {
-    if (this.cart().length === 0) {
-      this.showToast('Please add products to your order first.', 'warning');
-      return false;
-    }
-    const order = this.completeSale(
-      this.selectedPaymentMethod(),
-      this.total(),
-      this.selectedCustomer()
-    );
-    return !!order;
-  }
-
-  public reprintReceipt(order: POSOrder): void {
-    this.activeReceipt.set(order);
-    if (this.isHistoryModalOpen()) {
-      this.isHistoryModalOpen.update(val => val = false);
-    }
-    this.isReceiptModalOpen.set(true);
   }
 
   public closeReceipt(): void {
@@ -422,31 +311,5 @@ export class PosService {
     this.toastTimer = setTimeout(() => {
       this.toast.set(null);
     }, 2800);
-  }
-
-  /* ---------------- Local Storage Persistence ---------------- */
-
-  private saveToStorage(): void {
-    try {
-      localStorage.setItem(LOCAL_STORAGE_ORDERS_KEY, JSON.stringify(this.orderHistory()));
-      localStorage.setItem(LOCAL_STORAGE_HELD_KEY, JSON.stringify(this.heldOrders()));
-    } catch (e) {
-      console.warn('Could not persist POS data to localStorage:', e);
-    }
-  }
-
-  private loadFromStorage(): void {
-    try {
-      const savedOrders = localStorage.getItem(LOCAL_STORAGE_ORDERS_KEY);
-      if (savedOrders) {
-        this.orderHistory.set(JSON.parse(savedOrders));
-      }
-      const savedHeld = localStorage.getItem(LOCAL_STORAGE_HELD_KEY);
-      if (savedHeld) {
-        this.heldOrders.set(JSON.parse(savedHeld));
-      }
-    } catch (e) {
-      console.warn('Could not load POS data from localStorage:', e);
-    }
   }
 }

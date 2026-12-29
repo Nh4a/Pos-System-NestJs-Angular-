@@ -1,5 +1,5 @@
 <aside class="w-full h-full bg-white flex flex-col justify-between" data-purpose="order-detail-panel">
-  <!-- Upper Section: Customer & Items -->
+  <!-- Upper Section: Items -->
   <div class="p-5 flex-1 flex flex-col overflow-hidden">
     <!-- Panel Header -->
     <div class="flex items-center justify-between mb-4">
@@ -18,27 +18,6 @@
           Clear
         </button>
       }
-    </div>
-
-    <!-- Customer Selector Dropdown -->
-    <div class="mb-4">
-      <div class="relative">
-        <select
-          [value]="posService.selectedCustomer()"
-          (change)="onCustomerChange($event)"
-          class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl py-2.5 px-3.5 pr-8 focus:ring-2 focus:ring-[#00B074] focus:border-transparent outline-none cursor-pointer transition"
-        >
-          <option value="Walk-in Customer">Walk-in Customer</option>
-          <option value="Jane Doe (#1024)">Jane Doe (#1024)</option>
-          <option value="Michael Smith (#1089)">Michael Smith (#1089)</option>
-          <option value="Sarah Connor (#1102)">Sarah Connor (#1102)</option>
-        </select>
-        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </div>
-      </div>
     </div>
 
     <!-- Ordered Items List -->
@@ -115,23 +94,9 @@
 
   <!-- Lower Section: Calculations, Payment & Checkout Button -->
   <div class="p-5 border-t border-slate-100 bg-white" data-purpose="cart-checkout-summary">
-    <!-- Subtotal & Tax Breakdown -->
+    <!-- Total Breakdown -->
     <div class="space-y-2 mb-4 text-xs font-medium">
-      <div class="flex justify-between text-slate-500">
-        <span>Subtotal</span>
-        <span class="font-bold text-slate-800">${{ posService.subtotal() | number: '1.2-2' }}</span>
-      </div>
-      <div class="flex justify-between text-slate-500">
-        <span>Tax ({{ posService.taxRate() }}%)</span>
-        <span class="font-bold text-slate-800">${{ posService.taxAmount() | number: '1.2-2' }}</span>
-      </div>
-      @if (posService.discountAmount() > 0) {
-        <div class="flex justify-between text-emerald-600">
-          <span>Discount ({{ posService.discountRate() }}%)</span>
-          <span class="font-bold">-${{ posService.discountAmount() | number: '1.2-2' }}</span>
-        </div>
-      }
-      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+      <div class="flex justify-between items-center pt-1">
         <span class="text-sm font-bold text-slate-900">Total</span>
         <span class="text-lg font-black text-[#00B074]">${{ posService.total() | number: '1.2-2' }}</span>
       </div>
@@ -147,8 +112,8 @@
           class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl py-2.5 px-3.5 pr-8 focus:ring-2 focus:ring-[#00B074] focus:border-transparent outline-none cursor-pointer transition"
         >
           <option value="cash">Cash</option>
-          <option value="card">Credit / Debit Card</option>
-          <option value="qr">QR Code / UPI</option>
+          <option value="aba">ABA Pay</option>
+          <option value="khqr">KHQR</option>
         </select>
         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -156,35 +121,6 @@
           </svg>
         </div>
       </div>
-    </div>
-
-    <!-- Secondary Order Controls: Hold Order & Detailed Checkout -->
-    <div class="grid grid-cols-2 gap-2 mb-3">
-      <button
-        type="button"
-        [disabled]="posService.cart().length === 0"
-        (click)="posService.holdCurrentOrder()"
-        class="py-2 px-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition"
-        title="Hold current order"
-      >
-        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-        </svg>
-        <span>Hold</span>
-      </button>
-
-      <button
-        type="button"
-        [disabled]="posService.cart().length === 0"
-        (click)="posService.openCheckout()"
-        class="py-2 px-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition"
-        title="Cash calculation dialog"
-      >
-        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
-        </svg>
-        <span>Calculator</span>
-      </button>
     </div>
 
     <!-- Order Button -->

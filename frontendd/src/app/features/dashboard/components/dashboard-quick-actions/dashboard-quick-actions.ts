@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -11,10 +11,4 @@ import { RouterLink } from '@angular/router';
     class: 'block w-full',
   },
 })
-export class DashboardQuickActions {
-  @Output() public exportCsv = new EventEmitter<void>();
-
-  public onExportCsv(): void {
-    this.exportCsv.emit();
-  }
-}
+export class DashboardQuickActions {}

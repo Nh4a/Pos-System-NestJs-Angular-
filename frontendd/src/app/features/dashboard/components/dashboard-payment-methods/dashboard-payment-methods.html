@@ -2,19 +2,12 @@
   class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between h-full"
 >
   <div>
-    <!-- Title & Settings Filter Icon -->
+    <!-- Title -->
     <div class="flex items-center justify-between mb-4">
       <div>
         <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Payment Methods</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Register drawer reconciliation breakdown</p>
+        <p class="text-xs text-slate-500 mt-0.5">Sales breakdown by payment channel</p>
       </div>
-      <button
-        type="button"
-        class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-        title="Filter Payment Channels"
-      >
-        <span class="material-symbols-outlined text-[20px]">tune</span>
-      </button>
     </div>
 
     <!-- Circular Donut Chart with Centered Total -->
@@ -42,16 +35,5 @@
         </div>
       }
     </div>
-  </div>
-
-  <!-- Drawer Balance Status Pill -->
-  <div
-    class="mt-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-between shadow-2xs"
-  >
-    <div class="flex items-center gap-1.5">
-      <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
-      <span>Cash Drawer Balanced</span>
-    </div>
-    <span class="text-emerald-800 font-extrabold">{{ drawerFloat }}</span>
   </div>
 </div>

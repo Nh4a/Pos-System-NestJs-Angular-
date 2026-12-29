@@ -1,8 +1,8 @@
 <div class="flex-1 flex overflow-hidden min-h-0 min-w-0 w-full h-full relative">
   <!-- BEGIN: MainCatalogArea -->
-  <main class="relative flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 xl:pb-6 pt-0" data-purpose="product-catalog-section">
+  <main class="relative flex-1 flex flex-col min-h-0 min-w-0 overflow-y-auto overflow-x-hidden px-4 sm:px-6 lg:px-8 py-5 pb-24 xl:pb-6 pt-0" data-purpose="product-catalog-section">
     <!-- Title & Search Bar Header -->
-  <div class="sticky top-0 bg-gray-50 z-100 shadow-b p-2 h-fit">
+  <div class="sticky top-0 bg-gray-50 z-100 shadow-b p-2 h-fit w-full min-w-0">
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
       <div>
@@ -12,40 +12,6 @@
 
       <!-- Quick Action Controls & Search Input -->
       <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-        <!-- Held Orders Button -->
-        <button
-          type="button"
-          (click)="openHeldOrders()"
-          class="relative p-2 rounded-xl bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-2xs transition active:scale-95 cursor-pointer"
-          title="Held Orders"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-          </svg>
-          @if (posService.heldOrders().length > 0) {
-            <span class="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 text-white rounded-full text-[9px] font-bold flex items-center justify-center ring-2 ring-white">
-              {{ posService.heldOrders().length }}
-            </span>
-          }
-        </button>
-
-        <!-- History Button -->
-        <button
-          type="button"
-          (click)="openHistory()"
-          class="relative p-2 rounded-xl bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-2xs transition active:scale-95 cursor-pointer"
-          title="Order History"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z" />
-          </svg>
-          @if (posService.orderHistory().length > 0) {
-            <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#00B074] text-white rounded-full text-[9px] font-bold flex items-center justify-center ring-2 ring-white">
-              {{ posService.orderHistory().length }}
-            </span>
-          }
-        </button>
-
         <!-- Refresh Catalog Button -->
         <button
           type="button"
@@ -95,45 +61,47 @@
     </div>
 
     <!-- Categories Filter Tabs -->
-    <div class="flex items-center space-x-2.5 mb-1" data-purpose="category-filters">
-      <button
-        type="button"
-        (click)="setCategory('all')"
-        [class.bg-[#00B074]]="posService.selectedCategory() === 'all'"
-        [class.text-white]="posService.selectedCategory() === 'all'"
-        [class.shadow-sm]="posService.selectedCategory() === 'all'"
-        [class.bg-white]="posService.selectedCategory() !== 'all'"
-        [class.text-slate-600]="posService.selectedCategory() !== 'all'"
-        [class.hover:bg-slate-100]="posService.selectedCategory() !== 'all'"
-        class="px-5 py-2  rounded-md text-xs font-semibold border border-transparent transition cursor-pointer shrink-0"
-      >
-        All Products
-      </button>
-
-      @for(item of categoryService.categories(); track $index){
+    <div class="flex items-center gap-2.5 mb-1 w-full min-w-0" data-purpose="category-filters">
+      <div class="flex items-center gap-2.5 overflow-x-auto min-w-0 flex-1 pb-1">
         <button
           type="button"
-          (click)="setCategory(item.categoryName)"
-          [class.bg-[#00B074]]="posService.selectedCategory() === item.categoryName"
-          [class.text-white]="posService.selectedCategory() === item.categoryName"
-          [class.shadow-sm]="posService.selectedCategory() === item.categoryName"
-          [class.bg-white]="posService.selectedCategory() !== item.categoryName"
-          [class.text-slate-600]="posService.selectedCategory() !== item.categoryName"
-          [class.hover:bg-slate-100]="posService.selectedCategory() !== item.categoryName"
-          class="px-5 py-2 rounded-md text-xs font-semibold border border-slate-200/80 transition cursor-pointer shrink-0"
+          (click)="setCategory('all')"
+          [class.bg-[#00B074]]="posService.selectedCategory() === 'all'"
+          [class.text-white]="posService.selectedCategory() === 'all'"
+          [class.shadow-sm]="posService.selectedCategory() === 'all'"
+          [class.bg-white]="posService.selectedCategory() !== 'all'"
+          [class.text-slate-600]="posService.selectedCategory() !== 'all'"
+          [class.hover:bg-slate-100]="posService.selectedCategory() !== 'all'"
+          class="px-5 py-2 rounded-md text-xs font-semibold border border-transparent transition cursor-pointer shrink-0"
         >
-          <div class="flex items-center gap-2">
-            {{item.categoryName}}
-            @if(item.imageUrl){
-              <img class="h-[30px] shadow" [src]="item.imageUrl" alt="">
-            }
-          </div>
-
+          All Products
         </button>
 
-      }
+        @for(item of categoryService.categories(); track $index){
+          <button
+            type="button"
+            (click)="setCategory(item.categoryName)"
+            [class.bg-[#00B074]]="posService.selectedCategory() === item.categoryName"
+            [class.text-white]="posService.selectedCategory() === item.categoryName"
+            [class.shadow-sm]="posService.selectedCategory() === item.categoryName"
+            [class.bg-white]="posService.selectedCategory() !== item.categoryName"
+            [class.text-slate-600]="posService.selectedCategory() !== item.categoryName"
+            [class.hover:bg-slate-100]="posService.selectedCategory() !== item.categoryName"
+            class="px-5 py-2 rounded-md text-xs font-semibold border border-slate-200/80 transition cursor-pointer shrink-0"
+          >
+            <div class="flex items-center gap-2">
+              {{item.categoryName}}
+              @if(item.imageUrl){
+                <img class="h-[30px] shadow" [src]="item.imageUrl" alt="">
+              }
+            </div>
+
+          </button>
+
+        }
+      </div>
       <!-- Stock filter pill dropdown on far right -->
-      <div class="ml-auto pl-2 flex items-center gap-2 shrink-0">
+      <div class="pl-2 flex items-center gap-2 shrink-0">
         <select
           [value]="posService.stockFilter()"
           (change)="onStockFilterChange($event)"
@@ -149,11 +117,11 @@
   </div>
 
     <!-- Products Grid (4 cols x rows) -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4 flex-1 items-start" data-purpose="products-grid">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4 flex-1 items-start w-full min-w-0" data-purpose="products-grid">
       <!-- 1. Add New Product Card (SupaPOS style) -->
       <a
-        routerLink="/products"
-        class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-5 flex flex-col items-center justify-center h-[210px] cursor-pointer hover:border-[#00B074] hover:bg-[#F3FAF7] transition group"
+        routerLink="/dashboard/products"
+        class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-5 flex flex-col items-center justify-center h-[210px] w-full min-w-0 cursor-pointer hover:border-[#00B074] hover:bg-[#F3FAF7] transition group"
       >
         <div class="w-12 h-12 rounded-full bg-emerald-50 text-[#00B074] flex items-center justify-center mb-3 group-hover:scale-110 transition duration-200">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -239,16 +207,6 @@
   @if(posService.isCheckoutModalOpen()){
     <app-pos-checkout></app-pos-checkout>
   }
-
-  @if(posService.isHeldOrdersModalOpen()){
-    <app-pos-held-orders></app-pos-held-orders>
-  }
-  @if(posService.isHistoryModalOpen()){
-    <app-pos-history></app-pos-history>
-  }
-
-  <!-- Modals -->
-
 
   <!-- Toast Notification Feedback -->
   @if (posService.toast(); as t) {

@@ -7,7 +7,6 @@ import { CategoryForm } from '../../components/category-form/category-form';
 import {
   Category,
   CategorySortOption,
-  CategoryStatusFilter,
   CategoryViewMode,
   CreateCategoryFormValue,
 } from '../../models/category.model';
@@ -27,7 +26,6 @@ export class CategoryPage {
 
   // Filter & Search Signals
   public searchQuery = signal<string>('');
-  public statusFilter = signal<CategoryStatusFilter>('all');
   public sortBy = signal<CategorySortOption>('updated-newest');
   public viewMode = signal<CategoryViewMode>('table');
 
@@ -35,26 +33,16 @@ export class CategoryPage {
   public currentPage = signal<number>(1);
   public pageSize = signal<number>(6);
 
-  // Selection & Modal Signals
-  public selectedIds = signal<Set<number>>(new Set());
+  // Modal Signal
   public deleteConfirmCategory = signal<Category | null>(null);
-  public isImportExportOpen = signal<boolean>(false);
 
   // Filtered & Sorted Categories
   public filteredCategories = computed(() => {
     let list = [...this.categoryService.categories()];
     const query = this.searchQuery().trim().toLowerCase();
-    const status = this.statusFilter();
     const sort = this.sortBy();
 
-    // 1. Status Filter
-    if (status === 'active') {
-      list = list.filter((c) => !c.removedAt);
-    } else if (status === 'archived') {
-      list = list.filter((c) => !!c.removedAt);
-    }
-
-    // 2. Search Query
+    // 1. Search Query
     if (query) {
       list = list.filter((c) => {
         const idStr = `#cat-${String(c.id).padStart(3, '0')}`.toLowerCase();
@@ -70,7 +58,7 @@ export class CategoryPage {
       });
     }
 
-    // 3. Sorting
+    // 2. Sorting
     list.sort((a, b) => {
       switch (sort) {
         case 'name-asc':
@@ -96,12 +84,6 @@ export class CategoryPage {
     Math.max(1, Math.ceil(this.filteredCategories().length / this.pageSize()))
   );
 
-  // Filter actions
-  public setStatusFilter(filter: CategoryStatusFilter): void {
-    this.statusFilter.set(filter);
-    this.currentPage.set(1);
-  }
-
   public setSortBy(sort: CategorySortOption): void {
     this.sortBy.set(sort);
   }
@@ -123,19 +105,8 @@ export class CategoryPage {
 
   public resetFilters(): void {
     this.searchQuery.set('');
-    this.statusFilter.set('all');
     this.sortBy.set('updated-newest');
     this.currentPage.set(1);
-  }
-
-  public toggleSelectOne(id: number): void {
-    const set = new Set(this.selectedIds());
-    if (set.has(id)) {
-      set.delete(id);
-    } else {
-      set.add(id);
-    }
-    this.selectedIds.set(set);
   }
 
   // CRUD actions
@@ -163,43 +134,12 @@ export class CategoryPage {
     this.deleteConfirmCategory.set(null);
   }
 
-  public restoreCategory(category: Category): void {
-    this.categoryService.restoreCategory(category.id);
-  }
-
   public handleFormSubmit(formValue: CreateCategoryFormValue): void {
     this.categoryService.saveCategory(formValue);
   }
 
   public closeModal(): void {
     this.categoryService.closeModal();
-  }
-
-  // Export CSV
-  public exportCategoriesCSV(): void {
-    const items = this.filteredCategories();
-    const headers = ['ID', 'CategoryName', 'LinkedProducts', 'Status', 'CreatedAt', 'UpdatedAt'];
-    const rows = items.map((c) => [
-      `#CAT-${String(c.id).padStart(3, '0')}`,
-      `"${c.categoryName.replace(/"/g, '""')}"`,
-      c.productCount ?? 0,
-      c.removedAt ? 'Archived' : 'Active',
-      c.createdAt,
-      c.updatedAt,
-    ]);
-
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
-
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `supapos-categories-${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    this.isImportExportOpen.set(false);
   }
 
   // Format Helpers

@@ -44,7 +44,6 @@
         </svg>
       </button>
     </div>
-    {{ orderService.createOrderResponse()?.order?.createdAt }}
     <!-- Printable Receipt Body -->
     <div
       id="pos-printable-receipt"
@@ -91,19 +90,6 @@
           <span>{{ orderService.createOrderResponse()?.order?.createdAt | date: 'medium' }}</span>
         </div>
         <div class="flex justify-between">
-          <span>Cashier:</span>
-          <!--          cashier name-->
-          <span>Unknow</span>
-        </div>
-        @if (posService.activeReceipt()?.customerName) {
-          <div class="flex justify-between">
-            <span>Customer:</span>
-            <span class="font-semibold text-slate-800">{{
-              posService.activeReceipt()?.customerName
-            }}</span>
-          </div>
-        }
-        <div class="flex justify-between">
           <span>Payment Method:</span>
           <span class="uppercase font-semibold text-slate-800">{{
             orderService.createOrderResponse()?.order?.paymentMethod
@@ -141,31 +127,12 @@
 
       <!-- Totals Breakdown -->
       <div class="space-y-1 text-slate-700">
-        <div class="flex justify-between">
-          <span>Subtotal:</span>
-          <span>${{ orderService.createOrderResponse()?.order?.total | number: '1.2-2' }}</span>
-        </div>
-
-        @if ((posService.activeReceipt()?.discount || 0) > 0) {
-          <div class="flex justify-between text-emerald-600">
-            <span>Discount ({{ posService.activeReceipt()?.discountRate }}%):</span>
-            <span>-${{ posService.activeReceipt()?.discount | number: '1.2-2' }}</span>
-          </div>
-        }
-
-        @if ((posService.activeReceipt()?.tax || 0) > 0) {
-          <div class="flex justify-between text-slate-500">
-            <span>Tax ({{ posService.activeReceipt()?.taxRate }}%):</span>
-            <span>+${{ posService.activeReceipt()?.tax | number: '1.2-2' }}</span>
-          </div>
-        }
-
         <div
-          class="flex justify-between text-sm font-black text-[#002B24] border-t border-slate-200 pt-1.5"
+          class="flex justify-between text-sm font-black text-[#002B24] pt-1"
         >
           <span>TOTAL:</span>
           <span class="text-base text-[#00B074]"
-            >${{ posService.activeReceipt()?.total | number: '1.2-2' }}</span
+            >${{ orderService.createOrderResponse()?.order?.total | number: '1.2-2' }}</span
           >
         </div>
 

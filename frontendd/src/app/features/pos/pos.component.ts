@@ -7,8 +7,6 @@ import { PosProductCardComponent } from './components/pos-product-card/pos-produ
 import { PosCartComponent } from './components/pos-cart/pos-cart.component';
 import { PosCheckoutComponent } from './components/pos-checkout/pos-checkout.component';
 import { PosReceiptComponent } from './components/pos-receipt/pos-receipt.component';
-import { PosHeldOrdersComponent } from './components/pos-held-orders/pos-held-orders.component';
-import { PosHistoryComponent } from './components/pos-history/pos-history.component';
 import { ProductSortOption, ProductStockFilter } from './models/pos.model';
 import { CategoryService } from '../categories/services/category.service';
 
@@ -23,8 +21,6 @@ import { CategoryService } from '../categories/services/category.service';
     PosCartComponent,
     PosCheckoutComponent,
     PosReceiptComponent,
-    PosHeldOrdersComponent,
-    PosHistoryComponent
   ],
   templateUrl: './pos.component.html',
   styleUrl: './pos.component.css',
@@ -67,7 +63,7 @@ export class PosComponent implements OnInit, OnDestroy {
     const target = event.target as HTMLInputElement;
     this.posService.searchQuery.set(target.value);
   }
- 
+
   public clearSearch(): void {
     this.posService.searchQuery.set('');
   }
@@ -84,14 +80,6 @@ export class PosComponent implements OnInit, OnDestroy {
   public setSort(event: Event): void {
     const target = event.target as HTMLSelectElement;
     this.posService.sortBy.set(target.value as ProductSortOption);
-  }
-
-  public openHeldOrders(): void {
-    this.posService.isHeldOrdersModalOpen.set(true);
-  }
-
-  public openHistory(): void {
-    this.posService.isHistoryModalOpen.set(true);
   }
 
   public refresh(): void {

@@ -8,6 +8,9 @@ import { PosService } from '../../services/pos.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './pos-product-card.component.html',
+  host: {
+    class: 'block min-w-0 w-full',
+  },
 })
 export class PosProductCardComponent {
   public posService = inject(PosService);

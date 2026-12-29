@@ -16,35 +16,20 @@
       </div>
       <!-- Right Header Actions -->
       <div class="flex items-center gap-2.5 self-start xl:self-auto flex-wrap">
-        <button type="button"
-          class="flex items-center gap-2 px-3.5 py-2 bg-white text-slate-700 font-medium text-sm shadow-sm hover:bg-slate-50 transition active:scale-95 border border-slate-100 rounded cursor-pointer"><span
-            class="material-symbols-outlined text-base text-slate-500">checklist</span><span>Bulk
-            Actions</span></button>
-        <div class="relative inline-block text-left">
-          <button (click)="exportCategoriesCSV()" type="button"
-            class="flex items-center gap-2 px-3.5 py-2 bg-white text-slate-700  shadow-sm hover:bg-slate-50 transition active:scale-95 border border-slate-100 rounded cursor-pointer"
-            id="importExportBtn"><span class="material-symbols-outlined text-base  text-slate-500">swap_vert</span><span
-              class="font-medium text-sm">Import /
-              Export</span><span class="material-symbols-outlined text-sm text-slate-400">expand_more</span></button>
-        </div>
         <button (click)="openCreate()" type="button"
           class="flex items-center gap-2 px-4 py-2 bg-[#00B074] hover:bg-[#009763] text-white font-medium text-sm shadow-md shadow-emerald-600/20 transition active:scale-95 rounded cursor-pointer"
           id="addCategoryBtn"><span class="material-symbols-outlined text-base">add</span><span> Add New
             Category</span></button>
       </div>
     </div>
-    <!-- 2. KPI Quick Stats Mosaic (4-up) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- 2. KPI Quick Stats Mosaic (3-up) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <!-- Total Categories -->
       <div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-xs font-semibold text-slate-400">Total Categories</p>
             <h3 class="text-2xl font-extrabold text-slate-900 mt-1">{{ categoryService.totalCount() }}</h3>
-            <div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-emerald-600">
-              <span class="material-symbols-outlined text-sm">trending_up</span>
-              <span>+2 added this month</span>
-            </div>
           </div>
           <div class="w-10 h-10 bg-emerald-50 text-[#00B074] flex items-center justify-center rounded">
             <span class="material-symbols-outlined text-xl">category</span>
@@ -87,28 +72,10 @@
         </div>
         <div class="absolute -bottom-3 -right-3 w-16 h-16 bg-blue-500/5 pointer-events-none rounded-full"></div>
       </div>
-      <!-- Archived / Removed -->
-      <div class="relative overflow-hidden bg-white p-4 shadow-sm border border-slate-100/60 rounded">
-        <div class="flex items-start justify-between">
-          <div>
-            <p class="text-xs font-semibold text-slate-400">Archived / Removed</p>
-            <h3 class="text-2xl font-extrabold text-rose-500 mt-1">{{ categoryService.archivedCount() }} <span
-                class="text-xs font-semibold text-slate-400">categories</span></h3>
-            <div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-rose-500">
-              <span class="material-symbols-outlined text-sm">archive</span>
-              <span>Soft-deleted</span>
-            </div>
-          </div>
-          <div class="w-10 h-10 bg-rose-50 text-rose-500 flex items-center justify-center rounded">
-            <span class="material-symbols-outlined text-xl">auto_delete</span>
-          </div>
-        </div>
-        <div class="absolute -bottom-3 -right-3 w-16 h-16 bg-rose-500/5 pointer-events-none rounded-full"></div>
-      </div>
     </div>
-    <!-- 3. Search, Filter Chips & View Mode Switch -->
+    <!-- 3. Search, Filter & View Mode Switch -->
     <div class="bg-white p-4 shadow-sm border border-slate-100/60 flex flex-col gap-4 rounded">
-      <!-- Top Row: Search & Status Filter Chips -->
+      <!-- Top Row: Search -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative flex-1 max-w-md">
@@ -123,24 +90,6 @@
             <span class="material-symbols-outlined text-sm">close</span>
           </button>
           }
-        </div>
-        <!-- Category Status Filter Pills -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs" id="statusFilters">
-          <button (click)="setStatusFilter('all')" [class.bg-[#002B24]]="statusFilter() === 'all'"
-            [class.text-white]="statusFilter() === 'all'" [class.shadow-sm]="statusFilter() === 'all'"
-            [class.bg-slate-100]="statusFilter() !== 'all'" [class.text-slate-600]="statusFilter() !== 'all'"
-            class="filter-pill px-3.5 py-1.5 font-semibold transition rounded cursor-pointer">All Categories ({{
-            categoryService.totalCount() }})</button>
-          <button (click)="setStatusFilter('active')" [class.bg-[#002B24]]="statusFilter() === 'active'"
-            [class.text-white]="statusFilter() === 'active'" [class.shadow-sm]="statusFilter() === 'active'"
-            [class.bg-slate-100]="statusFilter() !== 'active'" [class.text-slate-600]="statusFilter() !== 'active'"
-            class="filter-pill px-3.5 py-1.5 font-semibold transition rounded cursor-pointer">Active ({{
-            categoryService.activeCount() }})</button>
-          <button (click)="setStatusFilter('archived')" [class.bg-[#002B24]]="statusFilter() === 'archived'"
-            [class.text-white]="statusFilter() === 'archived'" [class.shadow-sm]="statusFilter() === 'archived'"
-            [class.bg-slate-100]="statusFilter() !== 'archived'" [class.text-slate-600]="statusFilter() !== 'archived'"
-            class="filter-pill px-3.5 py-1.5 font-semibold transition rounded cursor-pointer">Archived / Removed ({{
-            categoryService.archivedCount() }})</button>
         </div>
       </div>
       <!-- Bottom Row: Filter Dropdowns & View Mode Switch -->
@@ -160,16 +109,6 @@
               <option value="products-least">Least Products</option>
             </select>
           </div>
-          <!-- Status Filter Dropdown -->
-          <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 font-medium text-slate-600 rounded">
-            <span class="text-slate-400 text-[11px]">Status:</span>
-            <select [ngModel]="statusFilter()" (ngModelChange)="setStatusFilter($event)"
-              class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-800 focus:ring-0 cursor-pointer outline-none">
-              <option value="all">All Records</option>
-              <option value="active">Active Only</option>
-              <option value="archived">Removed / Soft-Deleted</option>
-            </select>
-          </div>
           <button (click)="resetFilters()" type="button"
             class="flex items-center gap-1 text-slate-400 hover:text-slate-700 px-2 py-1 text-xs transition cursor-pointer">
             <span class="material-symbols-outlined text-sm">filter_alt_off</span>
@@ -178,7 +117,7 @@
         </div>
         <!-- View switch & Quick stats -->
         <div class="flex items-center gap-3">
-          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Showing  categories</span>
+          <span class="text-slate-400 text-[11px] font-medium hidden md:inline">Showing {{ filteredCategories().length }} categories</span>
           <div class="flex items-center bg-slate-100 p-0.5 rounded" id="viewToggle">
             <button (click)="setViewMode('table')" [class.bg-white]="viewMode() === 'table'"
               [class.text-[#002B24]]="viewMode() === 'table'" [class.shadow-sm]="viewMode() === 'table'"
@@ -208,29 +147,18 @@
           <thead>
             <tr
               class="bg-slate-50/80 text-[11px] uppercase tracking-wider text-slate-500 font-bold border-b border-slate-100">
-              <th class="py-3 px-4 w-10 text-center">
-                <input 
-                  class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
-              </th>
               <th class="py-3 px-4 w-28">ID</th>
               <th class="py-3 px-4">Category</th>
               <th class="py-3 px-4">Linked Products</th>
               <th class="py-3 px-4">Created At</th>
               <th class="py-3 px-4">Updated At</th>
-              <th class="py-3 px-4 text-center">Status / Removed At</th>
               <th class="py-3 px-4 text-right">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs font-medium text-slate-700" id="categoryTableBody">
-            @for (item of  filteredCategories() ; track item.id) {
-            <tr class="category-row hover:bg-slate-50/70 transition group" [class.bg-rose-50/20]="!!item.removedAt"
-              [class.hover:bg-rose-50/40]="!!item.removedAt" [class.opacity-85]="!!item.removedAt">
-              <td class="py-3.5 px-4 text-center">
-                <input [checked]="selectedIds().has(item.id)" (change)="toggleSelectOne(item.id)"
-                  class="rounded text-[#00B074] focus:ring-0 border-slate-300 w-4 h-4 cursor-pointer" type="checkbox">
-              </td>
-              <td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]"
-                [class.text-slate-400]="!!item.removedAt">
+            @for (item of filteredCategories(); track item.id) {
+            <tr class="category-row hover:bg-slate-50/70 transition group">
+              <td class="py-3.5 px-4 font-mono font-semibold text-slate-500 text-[11px]">
                 {{ item.id }}
               </td>
               <td class="py-3.5 px-4">
@@ -246,76 +174,33 @@
                   }
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                      <span class="font-bold text-slate-900 group-hover:text-emerald-700 transition"
-                        [class.line-through]="!!item.removedAt" [class.text-slate-600]="!!item.removedAt">{{
+                      <span class="font-bold text-slate-900 group-hover:text-emerald-700 transition">{{
                         item.categoryName }}</span>
-                      @if (item.removedAt) {
-                      <span
-                        class="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-rose-100 text-rose-700">Archived</span>
-                      }
                     </div>
                     <div class="text-[11px] text-slate-400 font-mono mt-0.5 truncate max-w-[180px]">{{
-                      item.imagePublicId || 'cld_cat_asset_null' }}</div>
+                      item.imagePublicId || '—' }}</div>
                   </div>
                 </div>
               </td>
               <td class="py-3.5 px-4">
-                @if (item.removedAt) {
-                <span
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-500 rounded">
-                  <span class="material-symbols-outlined text-[14px]">link_off</span>
-                  <span>0 Products</span>
-                </span>
-                } @else {
-                <a routerLink="/products"
+                <a routerLink="/dashboard/products"
                   class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition cursor-pointer rounded"
                   title="View linked products">
                   <span class="material-symbols-outlined text-[14px]">{{ getCategoryIcon(item.categoryName) }}</span>
                   <span>{{ item.productCount ?? 0 }} Products</span>
                 </a>
-                }
               </td>
-              <td class="py-3.5 px-4 text-slate-500" [class.text-slate-400]="!!item.removedAt">
-                <div class="font-medium text-slate-800" [class.text-slate-600]="!!item.removedAt">{{
-                  formatDate(item.createdAt) }}</div>
+              <td class="py-3.5 px-4 text-slate-500">
+                <div class="font-medium text-slate-800">{{ formatDate(item.createdAt) }}</div>
                 <div class="text-[11px] text-slate-400">{{ formatTime(item.createdAt) }}</div>
               </td>
-              <td class="py-3.5 px-4 text-slate-500" [class.text-slate-400]="!!item.removedAt">
-                <div class="font-medium text-slate-800" [class.text-slate-600]="!!item.removedAt">{{
-                  formatDate(item.updatedAt) }}</div>
+              <td class="py-3.5 px-4 text-slate-500">
+                <div class="font-medium text-slate-800">{{ formatDate(item.updatedAt) }}</div>
                 <div class="text-[11px] text-slate-400">{{ formatTime(item.updatedAt) }}</div>
-              </td>
-              <td class="py-3.5 px-4 text-center">
-                @if (item.removedAt) {
-                <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-rose-100 text-rose-700 rounded"
-                  [title]="'Soft-deleted on ' + formatDate(item.removedAt)">
-                  Removed: {{ formatDate(item.removedAt) }}
-                </span>
-                } @else {
-                <span
-                  class="inline-block px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
-                }
               </td>
               <td class="py-3.5 px-4 text-right">
                 <div class="flex items-center justify-end gap-1">
-                  @if (item.removedAt) {
-                  <button (click)="restoreCategory(item)" type="button"
-                    class="p-1.5 text-emerald-600 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded transition cursor-pointer"
-                    title="Restore Category">
-                    <span class="material-symbols-outlined text-base">restore_from_trash</span>
-                  </button>
-                  <button (click)="openEdit(item)" type="button"
-                    class="p-1.5 text-slate-400 hover:text-[#00B074] hover:bg-slate-100 rounded transition cursor-pointer"
-                    title="Edit Item">
-                    <span class="material-symbols-outlined text-base">edit</span>
-                  </button>
-                  <button (click)="categoryService.permanentDeleteCategory(item.id)" type="button"
-                    class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition cursor-pointer"
-                    title="More">
-                    <span class="material-symbols-outlined text-base">delete</span>
-                  </button>
-                  } @else {
-                  <a routerLink="/products"
+                  <a routerLink="/dashboard/products"
                     class="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded transition cursor-pointer"
                     title="View Products">
                     <span class="material-symbols-outlined text-base">visibility</span>
@@ -327,16 +212,15 @@
                   </button>
                   <button (click)="promptDelete(item)" type="button"
                     class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded transition cursor-pointer"
-                    title="Delete / Archive Category">
+                    title="Delete Category">
                     <span class="material-symbols-outlined text-base">delete</span>
                   </button>
-                  }
                 </div>
               </td>
             </tr>
             } @empty {
             <tr>
-              <td colspan="8" class="text-center py-12">
+              <td colspan="6" class="text-center py-12">
                 <div class="flex flex-col items-center justify-center space-y-2">
                   <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
                     <span class="material-symbols-outlined text-2xl">category</span>
@@ -358,7 +242,7 @@
       <div
         class="px-6 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
         <div class="flex items-center gap-2 font-medium">
-          <span>Showing <strong class="text-slate-900">jgj</strong> of <strong class="text-slate-900">jj</strong> categories</span>
+          <span>Showing <strong class="text-slate-900">{{ filteredCategories().length }}</strong> of <strong class="text-slate-900">{{ categoryService.totalCount() }}</strong> categories</span>
           <span class="text-slate-300">•</span>
           <div class="flex items-center gap-1 text-slate-500">
             <span>Rows per page:</span>
@@ -398,8 +282,7 @@
     @if (viewMode() === 'grid') {
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="gridView">
       @for (item of filteredCategories(); track item.id) {
-      <div class="bg-white p-5 shadow-sm border border-slate-100 flex flex-col justify-between space-y-4 rounded"
-        [class.bg-rose-50/20]="!!item.removedAt">
+      <div class="bg-white p-5 shadow-sm border border-slate-100 flex flex-col justify-between space-y-4 rounded">
         <div class="flex items-start justify-between">
           <div class="flex items-center gap-3">
             @if (item.imageUrl) {
@@ -412,16 +295,10 @@
             }
             <div>
               <span class="text-[10px] font-mono text-slate-400 uppercase">{{ formatId(item.id) }}</span>
-              <h3 class="text-base font-extrabold text-slate-900" [class.line-through]="!!item.removedAt">{{
-                item.categoryName }}</h3>
-              <span class="text-[11px] font-mono text-slate-400">{{ item.imagePublicId || 'cld_cat_asset_null' }}</span>
+              <h3 class="text-base font-extrabold text-slate-900">{{ item.categoryName }}</h3>
+              <span class="text-[11px] font-mono text-slate-400">{{ item.imagePublicId || '—' }}</span>
             </div>
           </div>
-          @if (item.removedAt) {
-          <span class="px-2.5 py-0.5 text-[11px] font-bold bg-rose-100 text-rose-800 rounded">Archived</span>
-          } @else {
-          <span class="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded">Active</span>
-          }
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
           <span class="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
@@ -429,20 +306,12 @@
             {{ item.productCount ?? 0 }} Products
           </span>
           <div class="flex items-center gap-1">
-            @if (item.removedAt) {
-            <button (click)="restoreCategory(item)" type="button"
-              class="p-1.5 text-emerald-600 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded transition cursor-pointer"
-              title="Restore Category">
-              <span class="material-symbols-outlined text-base">restore_from_trash</span>
-            </button>
-            } @else {
             <button (click)="openEdit(item)" type="button"
               class="p-1.5 text-slate-400 hover:text-[#00B074] cursor-pointer"><span
                 class="material-symbols-outlined text-base">edit</span></button>
             <button (click)="promptDelete(item)" type="button"
               class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"><span
                 class="material-symbols-outlined text-base">delete</span></button>
-            }
           </div>
         </div>
       </div>

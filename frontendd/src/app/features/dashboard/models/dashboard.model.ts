@@ -1,14 +1,5 @@
 export type TimeframeOption = 'today' | 'week' | 'month' | 'year' | 'custom';
 
-export interface HourlyBarItem {
-  hour: string;
-  sales: number;
-  heightPct: number;
-  orders: number;
-  isPeak: boolean;
-  label?: string;
-}
-
 export interface RevenueChartReponse {
   groupBy: string;
   revenueList: RevenueChartData[];
@@ -34,47 +25,6 @@ interface RevenueData {
   revenue: number;
   startDate: Date;
   endDate: Date;
-}
-
-export interface TopMenuItem {
-  rank: number;
-  name: string;
-  soldText: string;
-  revenueText: string;
-  stockCount: number;
-  stockLabel: string;
-  isLowStock?: boolean;
-  img: string;
-}
-
-export interface RecentTransactionItem {
-  id: string;
-  isVip?: boolean;
-  customer: string;
-  itemsCount: string;
-  timeAgo: string;
-  amount: string;
-  tender: 'Cash' | 'ABA Pay' | 'KHQR';
-  items: string[];
-}
-
-export interface ReceiptData {
-  id: string;
-  customer: string;
-  amount: string;
-  tender: string;
-  items: string[];
-  subtotal: string;
-  tax: string;
-}
-
-export interface PaymentChannelBreakdown {
-  cash: { amount: string; count: number; percent: number };
-  aba: { amount: string; count: number; percent: number };
-  khqr: { amount: string; count: number; percent: number };
-  totalAmount: string;
-  totalTxns: number;
-  drawerFloat: string;
 }
 
 export interface PaymentMethodChart {

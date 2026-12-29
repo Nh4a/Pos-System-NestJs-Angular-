@@ -67,23 +67,9 @@ export class DashboardHeader {
     });
   }
 
-  @Input()
-  public currentDateLabel: string = 'Wed, July 2, 2025';
   public activeTimeframe = signal<TimeframeOption>('today');
-  @Input() public canStepNext: boolean = false;
-  @Output() public timeframeChange = new EventEmitter<TimeframeOption>();
-  @Output() public stepDate = new EventEmitter<number>();
-  @Output() public openRegister = new EventEmitter<void>();
 
   public onSetTimeframe(tf: TimeframeOption): void {
     this.activeTimeframe.update((item) => (item = tf));
-  }
-
-  public onStepDate(offset: number): void {
-    this.stepDate.emit(offset);
-  }
-
-  public onOpenRegister(): void {
-    this.openRegister.emit();
   }
 }

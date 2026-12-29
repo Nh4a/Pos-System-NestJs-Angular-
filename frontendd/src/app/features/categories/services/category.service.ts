@@ -18,14 +18,6 @@ export class CategoryService {
   // Computed KPI Metrics
   public totalCount = computed(() => this.categories().length);
 
-  public activeCount = computed(
-    () => this.categories().filter((c) => !c.removedAt).length
-  );
-
-  public archivedCount = computed(
-    () => this.categories().filter((c) => !!c.removedAt).length
-  );
-
   public cloudImagesCount = computed(
     () => this.categories().filter((c) => !!c.imageUrl).length
   );
@@ -140,47 +132,11 @@ export class CategoryService {
   public deleteCategory(id: number): void {
     this.http.delete(`${this.API_URL}/${id}`).subscribe({
       next: () => {
-        // Soft delete locally
-        this.categories.update((list) =>
-          list.map((c) => (c.id === id ? { ...c, removedAt: new Date().toISOString() } : c))
-        );
+        this.categories.update((list) => list.filter((c) => c.id !== id));
       },
-      error: () => {
-        // Fallback local soft-delete
-        this.categories.update((list) =>
-          list.map((c) => (c.id === id ? { ...c, removedAt: new Date().toISOString() } : c))
-        );
+      error: (err) => {
+        console.error('Failed to delete category:', err);
       },
     });
-  }
-
-  public restoreCategory(id: number): void {
-    // Attempt patch or in-memory restore
-    this.http.patch<Category>(`${this.API_URL}/${id}`, { removedAt: null }).subscribe({
-      next: (res) => {
-        this.categories.update((list) =>
-          list.map((c) => (c.id === id ? { ...c, removedAt: null } : c))
-        );
-      },
-      error: () => {
-        this.categories.update((list) =>
-          list.map((c) => (c.id === id ? { ...c, removedAt: null } : c))
-        );
-      },
-    });
-  }
-
-  public permanentDeleteCategory(id: number): void {
-    this.categories.update((list) => list.filter((c) => c.id !== id));
-  }
-
-  private getEstimatedProductCount(name: string): number {
-    const lower = name.toLowerCase();
-    if (lower.includes('food')) return 94;
-    if (lower.includes('bever') || lower.includes('drink')) return 48;
-    if (lower.includes('dessert') || lower.includes('cake')) return 32;
-    if (lower.includes('combo')) return 13;
-    if (lower.includes('baker') || lower.includes('pastr')) return 24;
-    return Math.floor(Math.random() * 20 + 5);
   }
 }

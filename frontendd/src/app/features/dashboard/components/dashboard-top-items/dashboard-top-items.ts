@@ -1,7 +1,6 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TopMenuItem } from '../../models/dashboard.model';
 import { DashboardService } from '../../services/dashboard-service';
 
 @Component({
@@ -14,10 +13,9 @@ import { DashboardService } from '../../services/dashboard-service';
   },
 })
 export class DashboardTopItems implements OnInit {
-  @Input() public items: TopMenuItem[] = [];
   public dashboardService = inject(DashboardService);
 
   ngOnInit(): void {
-      this.dashboardService.fetchTopSaleProducts()
+    this.dashboardService.fetchTopSaleProducts();
   }
 }

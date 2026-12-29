@@ -73,8 +73,4 @@ export class DashboardPaymentMethods implements AfterViewInit, OnInit {
       this.chart = new Chart(this.donut.nativeElement, config);
     }
   }
-  @Input()
-  public totalAmount: string = '$3,482.50';
-  @Input() public totalTxns: number = 148;
-  @Input() public drawerFloat: string = '+$250.00 Float';
 }

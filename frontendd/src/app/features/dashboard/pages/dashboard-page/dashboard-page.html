@@ -5,23 +5,14 @@
 >
   <div class="p-6 flex flex-col gap-6 max-w-[1600px] w-full mx-auto pb-12">
     <!-- 1. Store Executive Dashboard Header & Controls Component -->
-    <app-dashboard-header
-      class="block w-full"
-      [currentDateLabel]="currentDateLabel()"
-      [canStepNext]="currentDateIndex() > 0"
-      (stepDate)="onStepDate($event)"
-      (openRegister)="
-        showToast('Cash Register #1 is active and drawer is balanced with $250.00 float.')
-      "
-    />
+    <app-dashboard-header class="block w-full" />
 
-    <!-- 2. 4-Up Bento KPI Cards Component -->
-    <app-dashboard-kpi-cards
-    />
+    <!-- 2. 3-Up Bento KPI Cards Component -->
+    <app-dashboard-kpi-cards />
 
-    <!-- 3. Hourly Sales Velocity + Payment Methods Grid -->
+    <!-- 3. Revenue Chart + Payment Methods Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div class="lg:col-span-8 flex flex-col h-full ">
+      <div class="lg:col-span-8 flex flex-col h-full">
         <app-revenue-chart></app-revenue-chart>
       </div>
       <div class="lg:col-span-4 flex flex-col">
@@ -29,50 +20,12 @@
       </div>
     </div>
 
-    <!-- 4. Top Selling Menu Items + Recent Transactions Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div class="lg:col-span-6 flex flex-col">
-        <app-dashboard-top-items class="block w-full h-full flex flex-col" [items]="topMenuItems" />
-      </div>
-      <div class="lg:col-span-6 flex flex-col">
-        <app-dashboard-recent-transactions
-          class="block w-full h-full flex flex-col"
-          [transactions]="recentTransactions"
-          (viewReceipt)="openReceipt($event)"
-          (auditDrawer)="
-            showToast('Auditing Register Drawer #1 (Sarah K.). All transactions match.')
-          "
-          (viewAllOrders)="showToast('Opening Transactions Audit Log (148 orders)...')"
-        />
-      </div>
+    <!-- 4. Top Selling Menu Items -->
+    <div class="w-full">
+      <app-dashboard-top-items class="block w-full h-full flex flex-col" />
     </div>
 
-    <!-- 5. Urgent Restock Action Required Banner Component -->
-    <app-dashboard-restock-banner class="block w-full" />
-
-    <!-- 6. Bottom 4 Quick Action Launch Cards Component -->
-    <app-dashboard-quick-actions
-      class="block w-full"
-      (exportCsv)="showToast('Generating Shift Reconciliation CSV export for today...')"
-    />
+    <!-- 5. Quick Action Navigation Cards -->
+    <app-dashboard-quick-actions class="block w-full" />
   </div>
-
-  <!-- 7. Thermal Receipt Modal Component -->
-  <app-dashboard-receipt-modal
-    [isOpen]="isReceiptModalOpen()"
-    [receipt]="activeReceipt()"
-    [currentDateLabel]="currentDateLabel()"
-    (close)="closeReceipt()"
-    (print)="printReceipt()"
-  />
-
-  <!-- 8. Feedback Toast Notification -->
-  @if (toastMessage(); as msg) {
-    <div
-      class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 duration-200"
-    >
-      <span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
-      <span>{{ msg }}</span>
-    </div>
-  }
 </main>
